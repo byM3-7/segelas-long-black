@@ -195,3 +195,31 @@ ul{padding-left:1.25rem}
 .kunci .nt{background:#f3f4f8;color:#1b1c1f;border-radius:1.6rem;margin:3rem .8rem 0;padding:1rem 1.1rem;display:flex;gap:.8rem;line-height:1.4;animation:masuk .25s ease-out}.kunci .nt>svg{width:2.4rem;height:2.4rem;flex:none}.kunci .nt b{font-weight:600}.kunci .nt small{color:#5c6066}
 .hitam{height:100vh;background:#000}
 .sudut{position:fixed;left:0;top:0;width:70px;height:60px;z-index:30}
+
+/* ============ STORY TEMAN (HP) ============ */
+.ig{color:#0c1014;font-size:.88rem}.ig-atas{display:flex;align-items:center;gap:.3rem;padding:.55rem 1rem .5rem;flex:none}.ig-atas b{font-size:1.4rem;letter-spacing:-.02em}.ig-atas span{margin-left:auto;display:flex;gap:1.4rem}
+.ig-gulir{flex:1;overflow-y:auto;scrollbar-width:none;min-height:0}.ig-gulir::-webkit-scrollbar,.ig-deret::-webkit-scrollbar{display:none}
+.ig-deret{display:flex;gap:.7rem;overflow-x:auto;padding:.35rem .8rem .7rem;scrollbar-width:none}
+.ig-org{width:5.1rem;flex:none;text-align:center}.ig-org small{display:block;font-size:.75rem;margin-top:.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ig-cin{width:5.1rem;height:5.1rem;border-radius:50%;padding:.42rem;position:relative;background:radial-gradient(closest-side,#fff 91.500%,#0000 92%),linear-gradient(45deg,#f9b43c,#ee3b56 50%,#b632b8)}
+.ig-cin.sudah{background:radial-gradient(closest-side,#fff 95.500%,#0000 96%),#c9cdd2}.ig-cin.kosong{background:none}
+.ig-cin img,.ig-cin .av{width:100%;height:100%;border-radius:50%;display:block}.ig-cin .av{display:flex;font-size:1.7rem}
+.ig-cin i{position:absolute;right:.1rem;bottom:.1rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#0c1014;color:#fff;border:.15rem solid #fff;font:500 1.1rem/1.15rem Arial,sans-serif}
+.ig-kpl{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem}.ig-kpl img{width:2.1rem;height:2.1rem;border-radius:50%}.ig-kpl .ik{margin-left:auto}
+.ig-foto{aspect-ratio:4/5;overflow:hidden}.ig-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-aksi{display:flex;gap:1.1rem;padding:.7rem .8rem .5rem}.ig-aksi span{margin-left:auto}.ig-ket{padding:0 .8rem 1.2rem;line-height:1.45}
+.ig-nav{display:flex;justify-content:space-around;align-items:center;padding:.6rem 0 1.2rem;border-top:1px solid #e6e8eb;flex:none}.ig-nav .av{width:1.8rem;height:1.8rem;font-size:.85rem}
+.st{position:fixed;inset:0;z-index:10;background:#000;color:#fff;overflow:hidden;perspective:62rem;touch-action:none;animation:st-buka .24s cubic-bezier(.2,.7,.3,1);transition:transform .22s,opacity .22s}
+.st.tutup{transform:scale(.08);opacity:0;border-radius:3rem}
+@keyframes st-buka{from{transform:scale(.12);opacity:.2;border-radius:3rem}}@keyframes st-maju{from{width:0}to{width:100%}}
+.st-pnl{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;backface-visibility:hidden}
+.st-kartu{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:.75rem;background:#222}
+.st-kartu img{pointer-events:none}.st-latar{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(2.4rem) brightness(.62)}
+.st-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.st-foto.penuh{object-fit:cover}
+.st-teks{position:absolute;left:8%;right:8%;text-align:center;font-size:1.45rem;line-height:1.55;font-weight:600}.st-teks span{background:#fff;color:#111;border-radius:.5rem;padding:.2rem .65rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.st-atas{position:absolute;inset:0 0 auto;padding:.6rem .7rem 2.5rem;background:linear-gradient(#0008,#0000);transition:opacity .18s}
+.st-bar{display:flex;gap:.25rem}.st-bar i{flex:1;height:.14rem;border-radius:1rem;background:#ffffff59;overflow:hidden}.st-bar u{display:block;height:100%;width:0;background:#fff;border-radius:1rem}.st-bar .isi u{width:100%}
+.st-org{display:flex;align-items:center;gap:.55rem;margin-top:.65rem;font-size:.92rem;text-shadow:0 1px 3px #0006}.st-org img{width:2.15rem;height:2.15rem;border-radius:50%}.st-org b{font-weight:600}.st-org small{font-size:.88rem;opacity:.8}.st-org span{margin-left:auto;display:flex;gap:.5rem;align-items:center}.st-x{padding:.5rem;margin:-.5rem}
+.st-bwh{display:flex;align-items:center;gap:1.05rem;padding:.65rem .95rem 1.1rem;flex:none;transition:opacity .18s}.st-bwh div{flex:1;border:1.5px solid #ffffff59;border-radius:2rem;padding:.68rem 1.1rem;font-size:.95rem;color:#ffffffd9}
+.st-suka.on{color:#ff3347}.st-suka.on svg{fill:currentColor}
+.st.jeda .st-bar u{animation-play-state:paused!important}.st.sembunyi .st-atas,.st.sembunyi .st-bwh{opacity:0}

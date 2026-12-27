@@ -60,12 +60,14 @@ Semua kecuali rasio dan harapan soal hujan sudah masuk SCRIPT-D3.
 - Teks ada di `js/teks.js`, lowongan di `js/lowongan.js`. Setelah diubah, jalankan `python3 gabung.py` di Mac, lalu zip ulang.
 - Balasan "Ask me anything" (masih usulan) dan kalimat adegan 9 (masih yang lama) tinggal diganti di `js/teks.js`.
 - Situs lowongan sekarang bernama **Chain-in** (dulu Signin, lalu ChainIn). Logonya "in" jadi liontin kalung anjing, artinya pekerja dirantai perusahaan. SVG ada di `logo-chainin/`. Zip sudah diperbarui 27 Desember, salinan yang masih menulis Signin atau ChainIn sudah basi.
+- **Story teman wisuda (adegan 2)** ada di menu HP. Tap kanan/kiri, geser, tahan untuk jeda. Akun, tulisan, dan durasi diganti di bagian `story` di `js/teks.js`. Foto asli di `Story/`, hasil potong di `layar/story/`. Fotonya hasil pencarian Google, izin pakainya belum ada.
+- Semua file ada di repo privat [byM3-7/segelas-long-black](https://github.com/byM3-7/segelas-long-black). Tim belum diundang.
 - Matikan notifikasi asli dan auto-lock di dua perangkat.
 
 ## Risiko hari ini
 
 - Jadwal DOP mulai sebelum jam sewa. Usulan jadwal baru di tab shotlist: masuk 15.00, kamera selesai 21.35. Waktu ambil gambar cuma 5 jam 30 menit.
-- Foto wisuda untuk shot 2.06 belum ada. Titik kumpul sebelum jam 15.00 belum ditentukan.
+- Foto wisuda untuk shot 2.06 sudah ada di layar story, tapi izin pakainya belum jelas. Titik kumpul sebelum jam 15.00 belum ditentukan.
 - Adegan 8 dan 9 diambil paling akhir, padahal itu inti film.
 - Hari Minggu, orang kantoran buat E2 susah didapat. Usulnya dibuang.
 - Biaya kopi untuk adegan belum ada di RAB. RAB juga masih menulis "Volks Kaffee".

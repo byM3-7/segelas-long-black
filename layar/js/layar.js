@@ -213,6 +213,7 @@ function layarKunci(jam, judul, isi, lalu) {
 }
 const D = T.dimas;
 Object.assign(L, {
+  H2: () => storyTeman(T.jam[2]),
   H3N: () => layarKunci(T.jam['3d'], D.nama, D.ajak[0], 'H3'),
   H3: () => chatHP(D, T.jam['3d'], [D.ajak], D.tolak[0], { jamKirim: D.tolak[1], online: true }),
   H4N: () => layarKunci(T.jam['4a'], T.ibu.nama, T.ibu.tanya[0], 'H4'),
@@ -226,7 +227,7 @@ Object.assign(L, {
 /* ================= MENU ================= */
 const MENU = [
   ['Laptop', [['L2','Adegan 2','Dokumen kosong'],['L3','Adegan 3','Tiga lowongan'],['L3K','Adegan 3','Klien: chat, desain logo, kirim'],['L4S','Adegan 4','SIA, BAB 3 REVISI'],['L4T','Adegan 4','Ngetik skripsi, hal. 31 ke 33'],['L4I','Adegan 4','Inbox, muat ulang'],['L5','Adegan 5','Tiga lowongan, lalu email London'],['L5E','Adegan 5','Balas London, hapus tanda seru'],['L6','Adegan 6','Tiga jawaban dihapus'],['L6B','Adegan 6','Email Berlin'],['L6K','Adegan 6','Klien: balik ke logo awal'],['L7','Adegan 7','Layar meredup lalu mati'],['L9','Adegan 9','Kalimat terakhir']]],
-  ['HP', [['H3N','Adegan 3','Notif Dimas di layar kunci'],['H3','Adegan 3','Tolak Dimas'],['H4N','Adegan 4A','Notif Ibu di layar kunci'],['H4','Adegan 4A','Balas Ibu'],['H5','Adegan 5','Jam dunia'],['H7','Adegan 7','Ketik ke Dimas, lalu hapus'],['H9','Adegan 9','Kirim ke Dimas'],['HG','Adegan 9','HP telungkup, menyala sendiri']]]
+  ['HP', [['H2','Adegan 2','Story teman wisuda'],['H3N','Adegan 3','Notif Dimas di layar kunci'],['H3','Adegan 3','Tolak Dimas'],['H4N','Adegan 4A','Notif Ibu di layar kunci'],['H4','Adegan 4A','Balas Ibu'],['H5','Adegan 5','Jam dunia'],['H7','Adegan 7','Ketik ke Dimas, lalu hapus'],['H9','Adegan 9','Kirim ke Dimas'],['HG','Adegan 9','HP telungkup, menyala sendiri']]]
 ];
 function menu() {
   app.innerHTML = `<div class="menu"><div><h1>Layar: Segelas Long Black</h1><p>Ketik tombol apa saja, teks yang benar keluar sendiri. <kbd>Backspace</kbd> menghapus. <kbd>Tab</kbd> memicu kejadian berikutnya. <kbd>Ctrl</kbd> + <kbd>0</kbd> mengulang dari awal. <kbd>Ctrl</kbd> + <kbd>M</kbd> kembali ke menu. Di HP, tahan pojok kiri atas untuk kembali ke menu.</p>

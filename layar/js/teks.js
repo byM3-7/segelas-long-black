@@ -44,6 +44,23 @@ const TEKS = {
   sia: { bab:"BAB 3", status:"REVISI" },
   skripsi: { file:"Skripsi_Raka_BAB3_revisi", mulai:31, sampai:33, total:48 },
 
+  /* ---------- Story teman wisuda di HP, adegan 2 ---------- */
+  // Akun dan tulisan di foto karangan, boleh diganti. teks:"" = foto polos.
+  // posisi = letak tulisan dari atas, dalam persen. penuh = foto memenuhi layar.
+  story: {
+    judul: "Untuk Anda",
+    durasi: 5,   // detik per foto. 0 = tidak jalan sendiri, Raka yang tap.
+    teman: [
+      { akun:"farah.akhirnyasarjana", profil:"story/3-profil.jpg", isi:[{ foto:"story/3.jpg", waktu:"1 j", teks:"partner skripsi, partner wisuda", posisi:82 }] },
+      { akun:"tiara.lulusjuga", profil:"story/2-profil.jpg", isi:[{ foto:"story/2.jpg", waktu:"2 j", teks:"", posisi:80, penuh:1 }] },
+      { akun:"galih.udahwisuda", profil:"story/7-profil.jpg", isi:[{ foto:"story/7.jpg", waktu:"3 j", teks:"selesai juga.", posisi:85 }] },
+      { akun:"meilin.sarjanabaru", profil:"story/1-profil.jpg", isi:[{ foto:"story/1.jpg", waktu:"4 j", teks:"ini buat yang di rumah", posisi:84 }] },
+      { akun:"kevin.bebasrevisi", profil:"story/4-profil.jpg", isi:[{ foto:"story/4.jpg", waktu:"5 j", teks:"nggak ada revisi lagi", posisi:80 }, { foto:"story/5.jpg", waktu:"5 j", teks:"", posisi:75 }] },
+      { akun:"bayu.mulaikerja", profil:"story/6-profil.jpg", isi:[{ foto:"story/6.jpg", waktu:"7 j", teks:"Senin udah mulai kerja", posisi:73 }] }
+    ],
+    kiriman: { teman:1, foto:"story/2.jpg", suka:"248 suka", teks:"Empat tahun. Selesai." }
+  },
+
   /* ---------- Chat di HP ---------- */
   dimas: { nama:"Dimas", warna:"#6b7fa3",
     ajak:["Rak, gue deket situ. Ngopi bentar?","16.22"],
