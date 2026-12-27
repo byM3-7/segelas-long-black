@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Layar - Segelas Long Black</title>
+<style>
+/* ============ DASAR ============ */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#1f1f1f;background:#fff;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+ul{padding-left:1.25rem}
+#app{height:100%}
+.ik{flex:none;display:block}
+.av{flex:none;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;width:2.5rem;height:2.5rem;font-size:1.05rem}
+.kursor{display:inline-block;width:1.5px;height:1.2em;background:#111;vertical-align:-.22em;margin-left:1px;animation:kedip 1.06s steps(1) infinite}
+@keyframes kedip{50%{opacity:0}}
+@keyframes putar{to{transform:rotate(360deg)}}
+@keyframes masuk{from{transform:translateX(1.5rem);opacity:0}}
+
+/* ============ MENU OPERATOR ============ */
+.menu{height:100%;overflow:auto;padding:2rem 1.5rem 4rem;background:#eceef0}
+.menu>div{max-width:61rem;margin:auto}
+.menu h1{font-size:1.75rem;margin-bottom:.4rem}.menu h2{font-size:1.1rem;margin:1.75rem 0 .6rem}
+.menu p{line-height:1.55;color:#4b535c}
+.menu kbd{background:#fff;border:1px solid #cfd5da;border-radius:5px;padding:1px 7px;font:inherit}
+.menu .g{display:flex;flex-wrap:wrap;gap:.6rem}
+.menu .g button{background:#fff;border:1px solid #cfd5da;border-radius:10px;padding:.8rem 1rem;min-height:3rem}
+.menu .g b{display:block}.menu .g span{color:#5c656e;font-size:.875rem}
+
+/* ============ JENDELA BROWSER ============ */
+.lap{height:100%;display:flex;flex-direction:column}
+.tabs{display:flex;align-items:flex-end;background:#dfe5ef;padding:.45rem 0 0 .6rem;gap:.1rem;font-size:.75rem;flex:none}
+.tbh{padding:.5rem}
+.win{margin-left:auto;display:flex;align-self:stretch;margin-top:-.45rem}.win span{width:2.9rem;display:flex;align-items:center;justify-content:center}
+.tab{display:flex;align-items:center;gap:.5rem;width:14rem;padding:.5rem .75rem;border-radius:.6rem .6rem 0 0;color:#444}
+.tab span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tab svg:first-child{width:1rem;height:1rem}
+.tab svg:first-child[aria-label]{width:1.35rem;height:1.35rem;margin:-.2rem 0}
+.tab.on{background:#fff;color:#1f1f1f}
+.url{display:flex;align-items:center;gap:.8rem;padding:.4rem .8rem;border-bottom:1px solid #e1e3e6;color:#5f6368}
+.url>div:not(.av){flex:1;background:#eef1f6;border-radius:2rem;padding:.38rem .9rem;font-size:.85rem;color:#1f1f1f;display:flex;gap:.5rem;align-items:center}
+.isi{flex:1;position:relative;overflow:hidden;min-height:0}
+.toast{position:absolute;z-index:9;bottom:.8rem;right:.8rem;width:23.5rem;background:#f3f5f9;border:1px solid #0002;border-radius:.55rem;box-shadow:0 .5rem 1.6rem #0004;padding:.75rem 1rem 1rem;font-size:.95rem;line-height:1.4;animation:masuk .3s ease-out;cursor:pointer}
+.toast header{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:#444;margin-bottom:.6rem}.toast header>svg{width:1.05rem;height:1.05rem}.toast header span{margin-left:auto;display:flex;gap:.7rem}.toast p{color:#4a4a4a}
+.tugas{height:2.9rem;background:#e8eef8;border-top:1px solid #d3dbe8;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.tg{display:flex;align-items:center;gap:.95rem}.tg svg{width:1.55rem;height:1.55rem}.tg .ik{width:.95rem!important;height:.95rem!important}
+.crw{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid #d3dbe8;border-radius:2rem;padding:.3rem 3.5rem .3rem .8rem;font-size:.85rem;color:#555}
+.jln{display:flex;padding:.3rem;border-radius:.35rem;background:#fff;position:relative}.jln:after{content:"";position:absolute;left:32%;right:32%;bottom:0;height:.17rem;border-radius:1rem;background:#1573d1}
+.kn{position:absolute;right:.9rem;display:flex;align-items:center;gap:.65rem;font-size:.8rem;text-align:right;line-height:1.3}.kn b{font-weight:400;font-size:.75rem}
+
+/* ============ SITUS LOWONGAN ============ */
+.lk{height:100%;background:#f4f2ee;display:flex;flex-direction:column;color:#000000e6;position:relative}
+.lk-nav{background:#fff;border-bottom:1px solid #dfdeda;display:flex;align-items:center;padding:0 4%;height:3.25rem;gap:.5rem;flex:none}
+.logo-in{height:2.9rem;flex:none}
+.lk-cari{display:flex;align-items:center;gap:.5rem;background:#edf3f8;border-radius:.25rem;padding:.45rem .8rem;width:15rem;font-size:.875rem;color:#00000099}
+.lk-nav nav{margin-left:auto;display:flex;height:100%}
+.lk-nav nav div{width:5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.72rem;color:#00000099;position:relative}
+.lk-nav nav .on{color:#000000e6;border-bottom:2px solid #000000e6}
+.lk-nav nav em{position:absolute;top:.15rem;left:2.7rem;background:#cb112d;color:#fff;font-style:normal;border-radius:1rem;padding:0 .35rem;font-size:.68rem;font-weight:600}
+.lk-saring{background:#fff;border-bottom:1px solid #dfdeda;padding:.5rem 4%;display:flex;gap:.5rem;flex:none;font-size:.875rem;font-weight:600;color:#000000bf}
+.lk-saring span{border:1px solid #00000099;border-radius:2rem;padding:.25rem .75rem;display:flex;align-items:center;gap:.25rem;white-space:nowrap}
+.lk-saring .on{background:#01754f;color:#fff;border-color:#01754f}
+.lk-dua{flex:1;display:flex;margin:0 4%;background:#fff;border:1px solid #dfdeda;border-top:0;min-height:0}
+.lk-kiri{width:40%;border-right:1px solid #dfdeda;display:flex;flex-direction:column;min-height:0}
+#daftar{overflow-y:auto;flex:1}
+#daftar,.lk-kanan{scrollbar-width:thin;scrollbar-color:#b9b7b3 transparent}
+.lk-kiri header{padding:.7rem 1rem;border-bottom:1px solid #dfdeda;font-size:.8rem;color:#00000099}.lk-kiri header b{display:block;font-size:1rem;color:#000000e6;font-weight:600}
+.lk-kartu{width:100%;display:flex;gap:.6rem;padding:.75rem 1rem;border-bottom:1px solid #e8e6e2;font-size:.875rem;line-height:1.4}
+.lk-kartu.on{background:#edf3f8;box-shadow:inset 3px 0 #000000e6}
+.lk-kartu b{color:#0a66c2;font-size:1rem;font-weight:600;display:block}.lk-kartu small{color:#00000099;font-size:.8rem;display:block}
+.lk-kartu .hijau{color:#01754f;font-weight:600}
+.lk-pt{flex:none;width:3.4rem;height:3.4rem;border-radius:.2rem;display:block}
+.lk-pt.k{width:2.1rem;height:2.1rem}
+.lk-kanan{flex:1;padding:1.3rem 1.5rem 2rem;overflow-y:auto}
+.lk-alm{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:#000000bf;margin:-.1rem 0 .8rem}
+.lk-ttg{border-top:1px solid #dfdeda;margin-top:1.4rem;padding-top:1.2rem}.lk-ttg .pt{margin-bottom:.7rem}.lk-ttg small{display:block;font-weight:400;color:#00000099}.lk-ttg .lk-btn{margin-left:auto}
+.lk-kanan .pt{display:flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:600}.lk-kanan .pt i{margin-left:auto;display:flex;gap:.8rem;color:#000000bf}
+.lk-kanan h1{font-size:1.55rem;font-weight:600;margin:.55rem 0 .2rem;line-height:1.25}
+.lk-kanan .meta{font-size:.875rem;color:#00000099}.lk-kanan .meta u{text-decoration:none;color:#01754f;font-weight:600}
+.lk-pil{display:flex;gap:.45rem;margin:.75rem 0}.lk-pil span{border:1px solid #0000004d;border-radius:2rem;padding:.2rem .7rem;font-size:.85rem;font-weight:600;color:#000000bf;display:flex;align-items:center;gap:.25rem}
+.lk-pil .gj{color:#01754f;border-color:#01754f}.lk-kanan .sorot{font-weight:700}
+.lk-aksi{display:flex;gap:.5rem;margin-bottom:1.1rem}
+.lk-btn{background:#0a66c2;color:#fff;border-radius:2rem;padding:.5rem 1.25rem;font-weight:600;display:flex;align-items:center;gap:.45rem}
+.lk-btn.garis{background:#fff;color:#0a66c2;box-shadow:inset 0 0 0 1px #0a66c2}
+.lk-kanan .sudah{color:#01754f;font-weight:600;display:flex;gap:.4rem;align-items:center;margin-bottom:1.1rem}
+.lk-kanan h2{font-size:1.2rem;font-weight:600;margin-bottom:.5rem}.lk-kanan p,.lk-kanan li{line-height:1.55;font-size:.95rem}.lk-kanan h3{font-size:.95rem;margin:1rem 0 .2rem}.lk-kanan p+p{margin-top:.5rem}
+.lk-tirai{position:absolute;inset:0;background:#000000bf;z-index:5;display:flex;justify-content:center;align-items:flex-start;padding-top:2.2rem}
+.lk-modal{background:#fff;width:34rem;border-radius:.5rem;box-shadow:0 .5rem 2rem #0006}
+.lk-modal>header{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.4rem;border-bottom:1px solid #dfdeda;font-size:1.2rem;font-weight:600}
+.lk-maju{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.4rem 0;font-size:.85rem;color:#00000099}.lk-maju i{flex:1;height:.5rem;border-radius:1rem;background:#01754f}
+.lk-modal section{padding:.9rem 1.4rem}.lk-modal h4{font-size:1rem;margin-bottom:.6rem}
+.lk-prof{display:flex;gap:.8rem;align-items:center;margin-bottom:.9rem;line-height:1.35;font-size:.875rem;color:#00000099}.lk-prof b{display:block;color:#000000e6;font-size:1rem}
+.lk-cv{border:1px solid #0000004d;border-radius:.5rem;display:flex;align-items:center;gap:.8rem;overflow:hidden;font-size:.9rem;font-weight:600}.lk-cv i{background:#b24020;color:#fff;font-style:normal;padding:1.05rem .7rem;font-size:.85rem}
+.lk-tanya{margin-top:1rem;font-size:.95rem}.lk-tanya div{display:flex;gap:1.6rem;margin-top:.5rem}
+.lk-tanya button{display:flex;gap:.5rem;align-items:center}.lk-tanya button:before{content:"";width:1.15rem;height:1.15rem;border-radius:50%;border:1.5px solid #00000099}.lk-tanya button.on:before{border:.36rem solid #01754f}
+.lk-modal footer{border-top:1px solid #dfdeda;padding:.8rem 1.4rem;display:flex;justify-content:flex-end;align-items:center;gap:1rem}.lk-modal footer span{font-weight:600;color:#000000bf}
+.lk-beres{text-align:center;padding:2rem 1.4rem 2.2rem}.lk-beres i{display:inline-flex;background:#01754f;color:#fff;border-radius:50%;padding:.7rem;margin-bottom:.9rem}.lk-beres b{display:block;font-size:1.25rem;font-weight:600}
+
+/* ============ EMAIL ============ */
+.em{height:100%;background:#f6f8fc;display:flex;flex-direction:column}
+.em-atas{display:flex;align-items:center;gap:1rem;padding:.5rem 1rem;flex:none;color:#444746}
+.em-logo{display:flex;align-items:center;gap:.5rem;width:12.5rem;font-size:1.35rem;color:#444746}.em-logo svg{width:2rem;height:2rem}
+.em-cari{flex:1;max-width:45rem;background:#e9eef6;border-radius:2rem;padding:.7rem 1.1rem;display:flex;gap:.9rem;align-items:center}
+.em-atas .av{margin-left:auto;width:2rem;height:2rem;font-size:.9rem}
+.em-bwh{flex:1;display:flex;min-height:0}
+.em-sisi{width:15rem;padding:.4rem .9rem 0 0;font-size:.875rem;flex:none}
+.em-tulis{display:inline-flex;align-items:center;gap:.7rem;background:#c2e7ff;border-radius:1rem;padding:1rem 1.4rem 1rem 1.1rem;margin:0 0 1rem .5rem;font-weight:500}
+.em-sisi div{display:flex;gap:1.1rem;align-items:center;padding:.32rem .9rem .32rem 1.6rem;border-radius:0 2rem 2rem 0}.em-sisi div b{margin-left:auto}
+.em-sisi .on{background:#d3e3fd;font-weight:700}
+.em-kartu{flex:1;background:#fff;border-radius:1rem 0 0 0;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.em-alat{display:flex;gap:1.3rem;padding:.75rem 1.2rem;color:#444746;align-items:center;flex:none;font-size:.78rem}.em-alat span{margin-left:auto}
+.em-alat .mutar .ik{animation:putar .7s linear infinite}
+.em-kat{display:flex;border-bottom:1px solid #eceff1;font-size:.875rem;color:#444746}.em-kat div{padding:.85rem 1.1rem;width:13rem;display:flex;gap:.9rem;align-items:center}.em-kat .on{color:#0b57d0;font-weight:500;box-shadow:inset 0 -3px #0b57d0}
+.em-baris{display:flex;align-items:center;gap:.9rem;padding:.55rem 1.2rem;border-bottom:1px solid #eceff1;font-size:.9rem;background:#f2f6fc;color:#444746}
+.em-baris b{width:11rem;font-weight:400;color:#1f1f1f}.em-baris span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.em-baris u{text-decoration:none;color:#1f1f1f}
+.em-kotak{width:1.05rem;height:1.05rem;border:2px solid #c4c7c5;border-radius:2px;flex:none}
+.em-snack{position:absolute;left:1.5rem;bottom:1.5rem;background:#303134;color:#f2f2f2;padding:.8rem 1.4rem;border-radius:.3rem;font-size:.9rem}
+.em-isi{padding:.2rem 1.4rem 1rem;overflow:hidden}
+.em-isi h1{font-size:1.4rem;font-weight:400;padding-left:3.4rem;margin-bottom:1rem;display:flex;gap:.7rem;align-items:center}.em-isi h1 span{background:#ddd;border-radius:.25rem;font-size:.72rem;padding:.1rem .4rem}
+.em-surat{display:flex;gap:.9rem;padding-bottom:1.1rem}.em-surat>div:last-child{flex:1}
+.em-surat header{display:flex;align-items:baseline;gap:.4rem;font-size:.78rem;color:#5e5e5e}.em-surat header b{font-size:.9rem;color:#1f1f1f}.em-surat header i{margin-left:auto;font-style:normal}
+.em-surat small{color:#5e5e5e;font-size:.75rem}.em-surat p{font-size:1.12rem;line-height:1.5;margin-top:.7rem}
+.em-balas{margin-left:3.4rem;border-radius:.6rem;box-shadow:0 1px 3px #0005,0 2px 8px 1px #0002;padding:.8rem 1rem .8rem}
+.em-ke{display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:#5e5e5e}
+.em-ket{font-size:1.2rem;line-height:1.5;min-height:4.6rem;padding:.7rem 0}
+.em-krm{display:flex;align-items:center;gap:1rem;color:#444746}
+.em-btn{background:#0b57d0;color:#fff;border-radius:2rem;padding:.55rem 1.5rem;font-weight:500;font-size:.9rem}
+
+/* ============ DOKUMEN ============ */
+.dk{height:100%;background:#f9fbfd;display:flex;flex-direction:column;position:relative}
+.dk-atas{display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem .2rem}.dk-atas>svg{width:2.2rem;height:2.2rem}
+.dk-atas b{font-weight:400;font-size:1.1rem;display:block}.dk-atas nav{display:flex;gap:.9rem;font-size:.85rem;color:#1f1f1f;margin-top:.15rem}
+.dk-atas .r{margin-left:auto;display:flex;gap:.8rem;align-items:center}.dk-atas .r span{background:#c2e7ff;border-radius:2rem;padding:.5rem 1.2rem;font-size:.875rem;font-weight:500;display:flex;gap:.4rem;align-items:center}.dk-atas .av{width:2rem;height:2rem;font-size:.9rem}
+.dk-alat{margin:.4rem 1rem .5rem;background:#edf2fa;border-radius:2rem;padding:.45rem 1.2rem;display:flex;gap:1.1rem;align-items:center;font-size:.875rem;color:#444746}.dk-alat i{width:1px;height:1.2rem;background:#c7c7c7}
+.dk-area{flex:1;overflow:hidden;display:flex;justify-content:center;padding-top:.9rem}
+.dk-kertas{background:#fff;border:1px solid #dadce0;width:49rem;padding:5.5rem 6rem;font:1.15rem/2 "Times New Roman",Times,serif;text-align:justify}
+.dk-hal{position:absolute;right:1.4rem;bottom:1.6rem;background:#303134;color:#fff;border-radius:.4rem;padding:.55rem 1rem;font-size:1.05rem}
+
+/* ============ CHAT WEB ============ */
+.cw{height:100%;display:flex;background:#fff;font-size:.9rem;color:#111b21}
+.cw-rel{width:3.6rem;background:#f0f2f5;border-right:1px solid #e1e4e6;display:flex;flex-direction:column;align-items:center;gap:1.4rem;padding-top:1.1rem;color:#54656f}
+.cw-dft{width:26rem;border-right:1px solid #e1e4e6}.cw-dft h1{font-size:1.35rem;color:#1b8755;padding:.95rem 1.2rem .7rem}
+.cw-dft .cr{margin:0 .9rem .7rem;background:#f0f2f5;border-radius:2rem;padding:.5rem 1rem;color:#667781;display:flex;gap:.8rem;align-items:center}
+.cw-org{display:flex;gap:.85rem;padding:.7rem 1rem;margin:0 .5rem;border-radius:.7rem;align-items:center;line-height:1.4}.cw-org.on{background:#f0f2f5}
+.cw-org>div:last-child{flex:1;min-width:0}.cw-org p{display:flex;justify-content:space-between;font-size:1rem}.cw-org p small{color:#667781;font-size:.75rem}.cw-org span{color:#667781;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-org.baru p small{color:#1b8755;font-weight:600}
+.cw-obr{flex:1;display:flex;flex-direction:column;min-width:0}
+.cw-obr>header{background:#f0f2f5;padding:.6rem 1rem;display:flex;align-items:center;gap:.85rem;font-size:1rem}.cw-obr>header span{margin-left:auto;display:flex;gap:1.3rem;color:#54656f}
+.latar{background-color:#efeae2;background-image:radial-gradient(#d9d1c4 1.3px,transparent 1.5px),radial-gradient(#ddd6ca 1px,transparent 1.2px);background-size:2.1rem 2.1rem,1.3rem 1.3rem;background-position:0 0,.7rem .9rem}
+.pesan{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.2rem;padding:1rem 5%;overflow:hidden}
+.hari{align-self:center;background:#fff;border-radius:.5rem;padding:.3rem .75rem;font-size:.78rem;color:#54656f;box-shadow:0 1px 1px #0b141a21;margin-bottom:.6rem}
+.gb{max-width:76%;background:#fff;border-radius:.55rem;padding:.4rem .6rem .45rem;box-shadow:0 1px 1px #0b141a21;line-height:1.35;align-self:flex-start;font-size:1.05rem;margin-bottom:.35rem}
+.gb.gw{align-self:flex-end;background:#d9fdd3}.gb small{float:right;margin:.45rem 0 -.2rem .7rem;font-size:.7rem;color:#667781;display:flex;gap:.15rem;align-items:center}.gb small svg{color:#3f9fd8}
+.gb .foto{background:#fff;border-radius:.35rem;width:17rem;height:9.5rem;display:flex;align-items:center;justify-content:center}
+.cw-tls{background:#f0f2f5;padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;color:#54656f}.cw-tls div{flex:1;background:#fff;border-radius:.6rem;padding:.65rem .95rem;font-size:.95rem;color:#667781}
+.cw-tls div.file{color:#111b21;display:flex;align-items:center;gap:.5rem}.cw-tls button{color:#1b8755}
+
+/* ============ APLIKASI DESAIN ============ */
+.ds{height:100%;display:flex;background:#e5e5e5;font-size:.78rem;position:relative}
+.ds aside{width:14.5rem;background:#fff;border-right:1px solid #e0e0e0;padding:.9rem;line-height:1.4;z-index:1}.ds aside:last-of-type{border:0;border-left:1px solid #e0e0e0}
+.ds aside b{display:block;font-size:.85rem;margin-bottom:.7rem}.ds aside h5{font-size:.75rem;font-weight:600;margin:.9rem 0 .4rem;padding-top:.8rem;border-top:1px solid #e6e6e6}
+.ds .lp{display:flex;gap:.5rem;align-items:center;padding:.38rem .5rem;border-radius:.35rem}.ds .lp.on{background:#e5f0ff}
+.ds .nl{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.ds .nl span{background:#f3f3f3;border-radius:.35rem;padding:.35rem .5rem}.ds .nl i{font-style:normal;color:#8a8a8a;margin-right:.5rem}
+.ds-kv{flex:1;display:flex;align-items:center;justify-content:center;cursor:default}
+.ds-art{background:#fff;width:34rem;height:20rem;display:flex;align-items:center;justify-content:center;position:relative}.ds-art>em{position:absolute;top:-1.4rem;left:0;font-style:normal;color:#777}
+.logo-k{font:700 3.6rem Georgia,"Times New Roman",serif;letter-spacing:.12em;line-height:1.15;border-bottom:.09em solid #d07a2d;color:#23262b;white-space:nowrap}
+.gb .logo-k,.kecil .logo-k{font-size:2rem}
+.ds-pilih{position:relative;transition:transform .3s;outline:1.5px solid #0d99ff;padding:.2rem .4rem;cursor:pointer}
+.ds-pilih i{position:absolute;width:.5rem;height:.5rem;background:#fff;border:1.5px solid #0d99ff}
+.ds-pilih i:nth-of-type(1){left:-.25rem;top:-.25rem}.ds-pilih i:nth-of-type(2){right:-.25rem;top:-.25rem}.ds-pilih i:nth-of-type(3){left:-.25rem;bottom:-.25rem}.ds-pilih i:nth-of-type(4){right:-.25rem;bottom:-.25rem}
+.ds-alat{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);background:#fff;border-radius:.8rem;box-shadow:0 2px 12px #0003;display:flex;gap:.3rem;padding:.4rem}.ds-alat span{padding:.4rem;border-radius:.4rem}.ds-alat .on{background:#0d99ff;color:#fff}
+
+/* ============ SIA ============ */
+.sia{height:100%;background:#fff}.sia .kop{background:#28465c;color:#fff;padding:1.1rem 9%;font-size:1.3rem;font-weight:600}
+.sia table{width:82%;margin:2rem auto;font-size:1.45rem;border-collapse:collapse}.sia td{padding:1.05rem .3rem;border-bottom:1px solid #d5dade}.sia td:last-child{text-align:right}
+.rev{background:#b23b2e;color:#fff;border-radius:.3rem;padding:.2rem .8rem;font-weight:700}
+.gelap{position:fixed;inset:0;background:#000;cursor:none;transition:opacity 1.2s;opacity:0;pointer-events:none;z-index:20}
+
+/* ============ HP ============ */
+.hp{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fff;color:#111b21}
+.stat{display:flex;align-items:center;padding:.55rem 1.3rem .35rem;font-size:.9rem;font-weight:500;flex:none}.stat span{margin-left:auto;display:flex;gap:.2rem;align-items:center}
+.wa-kpl{display:flex;align-items:center;gap:.6rem;padding:.35rem .7rem .55rem;flex:none}.wa-kpl b{font-weight:500;font-size:1.15rem;line-height:1.2}.wa-kpl b small{display:block;font-weight:400;font-size:.8rem;color:#5b6368}.wa-kpl span{margin-left:auto;display:flex;gap:1.25rem}
+.hp .pesan{padding:.7rem .8rem}
+.wa-tls{display:flex;gap:.4rem;align-items:flex-end;padding:.35rem .4rem;flex:none}
+.wa-tls>div{flex:1;background:#fff;border-radius:1.6rem;padding:.72rem .8rem;display:flex;gap:.6rem;align-items:flex-end;color:#5b6368;min-height:3rem;box-shadow:0 1px 1px #0b141a21}
+.wa-tls p{flex:1;font-size:1.08rem;line-height:1.45;color:#111b21}.wa-tls p.ks{color:#667781}
+.wa-krm{width:3rem;height:3rem;border-radius:50%;background:#1d9e5b;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.papan{background:#eceef4;padding:.3rem .2rem 1.5rem;flex:none}
+.papan .saran{display:flex;padding:.45rem 0 .55rem;font-size:.95rem;color:#30343a}.papan .saran span{flex:1;text-align:center;border-left:1px solid #d0d4da}.papan .saran span:first-child{border:0}
+.papan .br{display:flex;justify-content:center;gap:.32rem;margin-bottom:.6rem;padding:0 .1rem}
+.papan button{background:#fff;border-radius:.4rem;height:2.75rem;flex:1;max-width:2.15rem;font-size:1.35rem;display:flex;align-items:center;justify-content:center;position:relative}
+.papan button:active{background:#cfd6e2}.papan .ab{background:#d3d9e6;max-width:3.3rem;flex:1.5;font-size:.95rem}.papan .sp{max-width:none;flex:5;font-size:.85rem;color:#5b6368}.papan .bl{background:#c0d3f7;border-radius:2rem}
+.jd{flex:1;display:flex;flex-direction:column;background:#f8f9fd;padding:.6rem 1.1rem 0;color:#1b1c1f}
+.jd h1{font-size:1.45rem;font-weight:400;display:flex;justify-content:space-between}
+.jd .bs{font-size:5.6rem;font-weight:300;letter-spacing:-.03em;margin:2.2rem 0 .1rem;line-height:1}.jd .kt{color:#44474f;margin-bottom:1.8rem}
+.jd section{background:#e9ebf3;border-radius:1.4rem;padding:1.15rem 1.3rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}.jd section b{font-weight:400;font-size:1.35rem}.jd section small{display:block;color:#44474f;font-size:.9rem;margin-top:.15rem}.jd section i{font-style:normal;font-size:2.6rem;font-weight:300}
+.jd-nav{display:flex;background:#eceef6;padding:.75rem 0 1.4rem;font-size:.78rem;flex:none}.jd-nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:.25rem}.jd-nav span{padding:.25rem 1.2rem;border-radius:2rem}.jd-nav .on span{background:#cfdcf9}
+.kunci{height:100vh;height:100dvh;background:linear-gradient(#1c2a38,#31465a 55%,#56606a);color:#fff;display:flex;flex-direction:column}
+.kunci .bs{font-size:6.2rem;font-weight:300;text-align:center;margin-top:12vh;letter-spacing:-.03em;line-height:1}
+.kunci .nt{background:#f3f4f8;color:#1b1c1f;border-radius:1.6rem;margin:3rem .8rem 0;padding:1rem 1.1rem;display:flex;gap:.8rem;line-height:1.4;animation:masuk .25s ease-out}.kunci .nt>svg{width:2.4rem;height:2.4rem;flex:none}.kunci .nt b{font-weight:600}.kunci .nt small{color:#5c6066}
+.hitam{height:100vh;background:#000}
+.sudut{position:fixed;left:0;top:0;width:70px;height:60px;z-index:30}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =====================================================================
+   SEMUA TEKS DI LAYAR ADA DI FILE INI. Ganti di sini, simpan, muat ulang.
+   ===================================================================== */
+const TEKS = {
+  nama: "Raka",
+
+  // Besar tampilan laptop. 1 = ukuran asli. Naikkan kalau kurang kebaca di kamera.
+  ukuran: 1.2,
+
+  // Jam di pojok layar per adegan
+  jam: { 2:"15.20", 3:"15.40", "3k":"16.10", "3d":"16.22", 4:"17.40", "4a":"17.50", 5:"19.50", "5e":"19.58", 6:"20.05", "6b":"20.11", "6k":"20.12", 7:"21.10", 9:"21.50" },
+
+  // Tanggal di pojok kanan bawah. Kosong = tidak tampil, biar tidak kelihatan hari Minggu.
+  tanggal: "",
+
+  // Jeda sebelum sesuatu muncul sendiri, dalam detik
+  jeda: { lokerBerikut: 1, emailLondon: 4, emailKedua: 3, emailBerlin: 5, layarMeredup: 6, layarMati: 4, hpNyala: 10 },
+
+  /* ---------- Situs lowongan "Chain-in", isinya di lowongan.js ---------- */
+  cv: "CV_Raka_2026_final.pdf",
+  gelar: "Mahasiswa tingkat akhir",
+
+  /* ---------- Email ---------- */
+  // adegan 4: tujuh konfirmasi lamaran, belum ada satu pun balasan
+  konfirmasi: [["Viral Kapan Ya","16.08"],["Final Banget Studio","16.02"],["Gedein Dikit Creative","15.57"],["Titik Koma Agency","15.53"],["Obrolika","15.49"],["Layarupa","15.45"],["Kanvasela","15.42"]],
+  london: { dari:"Northlamp", alamat:"hello@northlamp.london", warna:"#1f3f77", subjek:"Motion Designer, your application",
+    email1:"Hi Raka, love your reel. Are you around for a quick question?", jam1:"19.58",
+    email2:"Great. In one sentence: what do you do best?", jam2:"20.03" },
+  berlin: { dari:"Halbmond", alamat:"jobs@halbmond.berlin", warna:"#a8322d", subjek:"Your application at Halbmond", email:"We have decided to move forward with other candidates.", jam:"20.11" },
+
+  // USULAN, tunggu ACC. Hapus empat tanda seru, sisa satu.
+  balasan5: "Yes, of course. Ask me anything!!!!!",
+  balasan5Akhir: "Yes, of course. Ask me anything!",
+  percobaan6: ["I am a designer", "I make videos", "I can do anything"],
+  // BELUM DIPUTUSKAN. Masih kalimat dari naskah lama.
+  jawaban9: "I notice small things, and I make people see them.",
+
+  /* ---------- Klien ---------- */
+  klien: { nama:"Mbak Sari (Logo)", logo:"SENJA", file:"logo_senja_final_7.png",
+    lama:[["Kak, ini revisi yang kemarin ya.","14.02",1],["Oke Kak, aku cek dulu ya.","14.10"]],
+    pesan3:["Kak, logonya digedein dikit ya.","16.10"], pesan6:["Kak, balik ke logo yang awal aja ya.","20.12"] },
+
+  /* ---------- Skripsi dan SIA ---------- */
+  sia: { bab:"BAB 3", status:"REVISI" },
+  skripsi: { file:"Skripsi_Raka_BAB3_revisi", mulai:31, sampai:33, total:48 },
+
+  /* ---------- Chat di HP ---------- */
+  dimas: { nama:"Dimas", warna:"#6b7fa3",
+    ajak:["Rak, gue deket situ. Ngopi bentar?","16.22"],
+    tolak:["Nanti ya, lagi produktif nih.","16.23",1],
+    pulang:["Oke, santai. Gue balik duluan ya.","16.24"],
+    batal:"Masih di sekitar sini?",
+    cerita:"Lo ada waktu nggak? Gue pengen cerita." },
+  ibu: { nama:"Ibu", warna:"#b0705f", tanya:["Jangan lupa makan, Nak. Gimana Skripsinya? Udah selesai?","17.50"], jawab:"Masih revisi, Bu." },
+  jamDunia: [["London","7 jam lebih lambat","12.50"],["Berlin","6 jam lebih lambat","13.50"]]
+};
+</script>
+<script>
+/* =====================================================================
+   ISI SITUS LOWONGAN. Semua perusahaan di sini fiktif.
+   utama = yang dilamar Raka, urut.  lain = pengisi daftar, bisa diklik juga.
+   ===================================================================== */
+const LOWONGAN = {
+  indonesia: {
+    utama: [
+      { judul:"Desainer Grafis", kantor:"Kanvasela", kota:"Jakarta Selatan, Jakarta, Indonesia", logo:"kanvas", waktu:"2 hari yang lalu", pelamar:"Lebih dari 100 pelamar", tipe:["Di kantor","Penuh waktu"], gaji:"Rp2.000.000/bulan", sorot:"Dibutuhkan 5 keahlian. Gaji Rp2.000.000 per bulan.", alumni:"2 alumni kampus Anda bekerja di sini",
+        buka:["Kanvasela mencari desainer grafis untuk mengerjakan materi visual harian.","Kami tim kecil yang gerak cepat. Saking cepatnya, brief sering menyusul setelah desainnya jadi."],
+        bagian:[
+          ["Tanggung jawab",["Membuat desain untuk media sosial dan cetak","Menerjemahkan \"yang simpel tapi rame\" jadi gambar","Menggeser logo 2 piksel ke kiri, lalu mengembalikannya","Menjaga warna merah tetap merah di semua HP klien"]],
+          ["5 keahlian yang dibutuhkan",["Bisa desain grafis","Bisa ilustrasi","Bisa animasi","Bisa edit foto","Bisa tersenyum saat mendengar kata \"revisi kecil\""]],
+          ["Nilai plus",["Bisa membedakan putih, putih tulang, dan putih gading","Tidak memakai font lucu untuk surat resmi"]],
+          ["Yang kami tawarkan",["Gaji Rp2.000.000, bersaing ketat dengan pengeluaran","Kursi ergonomis, siapa cepat dia dapat","Kopi sachet tanpa batas, air panas ambil sendiri"]] ],
+        tentang:"Kanvasela berdiri sejak 2019 dan sudah menghasilkan lebih dari 4.000 desain. Sekitar 3.800 di antaranya bernama final." },
+      { judul:"Videografer", kantor:"Layarupa", kota:"Bandung, Jawa Barat, Indonesia", logo:"layar", waktu:"5 hari yang lalu", pelamar:"86 pelamar", tipe:["Di kantor","Kontrak"], gaji:"Rp2.000.000/bulan", sorot:"Dibutuhkan 5 keahlian. Gaji Rp2.000.000 per bulan.", tanya:"Bersedia pindah ke Bandung?",
+        buka:["Layarupa mencari videografer untuk produksi konten mingguan.","Lokasi kerja di Bandung. Udaranya sejuk, jadwalnya tidak."],
+        bagian:[
+          ["Tanggung jawab",["Merekam dan menyunting video","Mengoperasikan kamera, lampu, dan kadang payung","Mencari colokan sebelum mencari angle","Bilang \"sekali lagi ya\" sampai tujuh kali dengan sopan"]],
+          ["5 keahlian yang dibutuhkan",["Bisa merekam","Bisa menyunting","Bisa menata lampu","Bisa merekam suara","Bisa menyetir mobil produksi"]],
+          ["Nilai plus",["Punya tripod sendiri","Punya teman yang punya drone"]],
+          ["Yang kami tawarkan",["Gaji Rp2.000.000, sudah termasuk uang makan, asal ingat makan","Pengalaman syuting jam 4 pagi","Kredit nama di akhir video, 0,4 detik"]] ],
+        tentang:"Layarupa adalah rumah produksi di Bandung. Moto kami: nanti dibenerin di editing." },
+      { judul:"Social Media Officer", kantor:"Obrolika", kota:"Jakarta, Indonesia", logo:"obrol", waktu:"1 minggu yang lalu", pelamar:"Lebih dari 200 pelamar", tipe:["Di kantor","Penuh waktu"], gaji:"Rp2.000.000/bulan", sorot:"Dibutuhkan 5 keahlian. Gaji Rp2.000.000 per bulan.",
+        buka:["Obrolika mencari satu orang yang serba bisa.","Satu orang ya. Bukan lima. Kami sudah tanya bagian keuangan."],
+        bagian:[
+          ["5 keahlian yang dibutuhkan",["Bisa desain","Bisa video","Bisa foto","Bisa nulis","Bisa ngurus iklan"]],
+          ["Tanggung jawab",["Membuat konten viral setiap hari, termasuk hari Minggu","Menaikkan pengikut dari 212 menjadi 1 juta sebelum akhir bulan","Mengelola 14 akun, salah satunya akun kucing direktur","Membalas komentar jam 2 pagi dengan ceria","Menghadiri rapat tentang kenapa kita kebanyakan rapat"]],
+          ["Nilai plus",["Bisa jadi talent kalau talent-nya batal","Bisa benerin printer","Bisa mengangkat galon","Punya SIM A, SIM C, dan mobil"]],
+          ["Yang kami tawarkan",["Gaji Rp2.000.000, Rp400.000 per keahlian","Suasana kekeluargaan, lengkap dengan dramanya","Jenjang karier yang jelas: dari sibuk menjadi sibuk banget","Snack hari Jumat, kalau target tercapai"]] ],
+        tentang:"Obrolika adalah perusahaan komunikasi. Untuk pertanyaan, mohon tidak menelepon." }
+    ],
+    // judul, kantor, kota, logo, pembuka, isi
+    lain: [
+      ["Desainer Logo","Gedein Dikit Creative","Jakarta Selatan, Jakarta","gede","Kami percaya semua masalah desain selesai kalau logonya digedein dikit.",["Menggedein logo","Mengecilkan logo yang kegedean","Mengembalikan ke logo yang awal"]],
+      ["Editor Video","Final Banget Studio","Jakarta Timur, Jakarta","final","Dicari editor untuk proyek yang sudah final. Sudah final banget. Tinggal revisi sedikit.",["Menguasai aplikasi penyuntingan video","Menamai file dengan rapi: final, final2, finalbanget","Sabar menunggu render 99%"]],
+      ["Content Creator","Viral Kapan Ya","Depok, Jawa Barat","viral","Video kami bagus-bagus. Yang nonton belum.",["Punya ide segar setiap pagi","Tidak menangis melihat angka penonton","Bersedia joget kalau terpaksa"]],
+      ["Penulis Caption","Titik Koma Agency","Jakarta Pusat, Jakarta","titik","Mencari penulis yang bisa merangkum semuanya dalam satu kalimat. Panjang juga boleh.",["Bisa menulis lucu tapi tetap profesional","Paham beda di sebagai awalan dan kata depan","Tidak alergi tanda baca"]],
+      ["Barista, Pengalaman 5 Tahun, Usia Maksimal 19","Kopi Tubruk Lari","Bekasi, Jawa Barat","lari","Kedai kopi untuk orang yang buru-buru. Kopinya juga ikut buru-buru.",["Pengalaman minimal 5 tahun","Usia maksimal 19 tahun","Tidak usah dihitung"]],
+      ["Staf Rapat","Grup Meeting Terus","Jakarta Barat, Jakarta","rapat","Posisi strategis untuk menghadiri rapat pagi, rapat siang, dan rapat persiapan rapat besok.",["Kuat duduk 6 jam","Bisa mengangguk pada saat yang tepat","Membuat notulen yang tidak akan dibaca"]],
+      ["Project Manager","Deadline Kemarin","Tangerang, Banten","telat","Dibutuhkan segera. Sebenarnya dibutuhkan minggu lalu.",["Bisa membuat jadwal yang realistis","Bisa merelakan jadwal itu","Mahir mengetik \"mohon update ya\""]],
+      ["Admin Serba Bisa","PT Maju Mundur Sejahtera","Jakarta Utara, Jakarta","maju","Perusahaan kami terus maju. Lalu mundur sedikit. Lalu maju lagi.",["Menguasai rumus dasar spreadsheet","Menemukan file yang disimpan orang lain","Tahu siapa yang memegang kunci gudang"]],
+      ["Fotografer Produk","Jepret Dulu Bayar Nanti","Tangerang Selatan, Banten","jepret","Studio foto dengan sistem pembayaran yang penuh kejutan.",["Punya kamera sendiri","Punya kesabaran sendiri","Punya tabungan sendiri"]],
+      ["Ilustrator","Garis Miring","Bogor, Jawa Barat","miring","Semua garis di sini miring. Itu gaya, bukan kesalahan.",["Bisa menggambar tangan","Bisa menjelaskan kenapa tangannya disembunyikan","Punya gaya yang khas"]],
+      ["Magang, Dibayar Pengalaman","Cuan Nanti","Jakarta Selatan, Jakarta","cuan","Startup tahap awal. Sangat awal. Kantornya masih ruang tamu.",["Haus ilmu","Tidak haus gaji","Membawa laptop, kursi, dan bekal"]],
+      ["Customer Service","Mohon Ditunggu Indonesia","Jakarta Timur, Jakarta","tunggu","Pelamar Anda berada di antrean nomor 47. Mohon tetap di halaman ini.",["Suara ramah","Hati kuat","Hafal lagu nada tunggu"]],
+      ["Staf Entri Data","CV Ketik Manis","Cikarang, Jawa Barat","ketik","Mengetik dengan jari, tersenyum dengan hati.",["Mengetik 60 kata per menit","Teliti","Akrab dengan tombol Ctrl dan Z"]],
+      ["Web Developer","Kantor Tidak Ditemukan","Lokasi 404, Indonesia","hantu","Halaman kantor kami sedang dalam perbaikan sejak 2021.",["Bisa HTML, CSS, dan JavaScript","Bisa bilang \"di laptop saya jalan\"","Tidak takut hari Jumat sore"]],
+      ["Videografer Pernikahan","Sah Production","Jakarta Selatan, Jakarta","sah","Bekerja di hari bahagia orang lain, setiap Sabtu dan Minggu, selamanya.",["Bisa merekam sambil menahan lapar","Tidak ikut menangis saat sungkeman","Punya batik lebih dari dua"]],
+      ["Admin Media Sosial","Balas Nanti Digital","Jakarta Pusat, Jakarta","nanti","Pesan Anda sudah kami baca. Terima kasih.",["Rajin membaca pesan","Bisa bercanda di kolom komentar","Tahu kapan harus berhenti bercanda"]]
+    ],
+    tawaran: ["Gaji dibicarakan nanti, nantinya kapan juga dibicarakan nanti","Suasana kerja santai tapi serius tapi santai","Parkir motor gratis, parkir mobil doa"]
+  },
+  eropa: {
+    utama: [
+      { judul:"Motion Designer", kantor:"Northlamp", kota:"London, England, United Kingdom", logo:"lampu", waktu:"3 jam yang lalu", pelamar:"41 pelamar", tipe:["Jarak jauh","Kontrak"],
+        buka:["Northlamp is looking for a motion designer to join our small team.","We make short films about ordinary things. Kettles, buses, people waiting for buses."],
+        bagian:[
+          ["What you will do",["Design and animate short films","Work closely with directors and editors","Turn \"make it feel warmer\" into actual keyframes"]],
+          ["What we are looking for",["A reel you are proud of","A good eye for small details","Comfortable working across time zones"]],
+          ["Nice to have",["Opinions about easing curves","The ability to keep those opinions short"]],
+          ["What we offer",["Remote work from anywhere with decent wifi","Quick replies, we actually read our inbox","Tea, but only if you visit"]] ],
+        tentang:"Northlamp is a studio of nine people and one very old lamp." },
+      { judul:"Video Editor", kantor:"Halbmond", kota:"Berlin, Germany", logo:"bulan", waktu:"1 hari yang lalu", pelamar:"73 pelamar", tipe:["Jarak jauh","Penuh waktu"],
+        buka:["Halbmond is hiring a video editor for short documentaries.","We are serious about films and punctual about everything else."],
+        bagian:[
+          ["What you will do",["Edit interviews and observational footage","Work with sound and colour","Remove every \"um\" but keep the honest ones"]],
+          ["What we are looking for",["Three years of editing experience","Fluent English, German is welcome","Files named in a way your future self can understand"]],
+          ["What we offer",["A 38 hour week, and we mean it","Bread that is worth the flight"]] ],
+        tentang:"Halbmond has produced documentaries in Berlin since 2011, mostly at night." },
+      { judul:"Visual Designer", kantor:"Grachtwerk", kota:"Amsterdam, North Holland, Netherlands", logo:"rumah", waktu:"2 hari yang lalu", pelamar:"58 pelamar", tipe:["Jarak jauh","Penuh waktu"],
+        buka:["Grachtwerk is looking for a visual designer.","Our office leans slightly to the left. Our grids do not."],
+        bagian:[
+          ["What you will do",["Design for screen and print","Build simple design systems","Say \"less\" in meetings, then show why"]],
+          ["What we are looking for",["Fluent English","A clear portfolio","Good balance, on bikes and in layouts"]],
+          ["What we offer",["Remote work","A bicycle if you visit","A second bicycle after the first one is stolen"]] ],
+        tentang:"Grachtwerk is a design office on a canal. Please do not drop your phone." }
+    ],
+    lain: [
+      ["Junior Designer, 10 Years Experience","Entry Level Ltd","London, United Kingdom","tangga","A perfect first job for someone who has already had several.",["10 years of experience","Fresh graduate","Both at once"]],
+      ["Coffee Taster","Long & Blackwell","Manchester, United Kingdom","hitam","We take our coffee slowly. Water first.",["A calm palate","No rushing","Tolerates bitterness"]],
+      ["Brand Designer","Make It Pop Studio","Dublin, Ireland","pop","You know what pop means. If you do, please tell us.",["Can make it pop","Can make it pop more","Can make it pop less"]],
+      ["Video Editor","Final Final v7","Hamburg, Germany","v7","The project is finished. We just need someone to finish it.",["Strong file management","Stronger nerves","Knows which v7 is the real v7"]],
+      ["Motion Designer","Wiggle Wiggle","Bristol, United Kingdom","goyang","If it stands still, we have failed.",["Keyframes","More keyframes","A healthy fear of looping gifs"]],
+      ["Typographer","Kern & Sons","Leeds, United Kingdom","kern","Family business. Closely spaced since 1974.",["Notices bad spacing on menus","Cannot unsee it","Has tried"]],
+      ["Meeting Coordinator","This Could Be An Email","Berlin, Germany","surel","The interview will be a meeting. The job will be about avoiding them.",["Writes clear emails","Declines politely","Keeps it under five lines"]],
+      ["Strategist","Second Thoughts","Edinburgh, United Kingdom","mikir","We were going to post this last week, but then we thought about it.",["Thinks deeply","Then thinks again","Decides by Friday, maybe"]],
+      ["Location Photographer","Always Cloudy","Rotterdam, Netherlands","awan","Soft light, every day, whether you want it or not.",["Owns a rain jacket","Owns a second rain jacket","Patience"]],
+      ["Pixel Retoucher","One Pixel Left","Copenhagen, Denmark","piksel","Something in our logo is off by one pixel. We cannot find it.",["Sharp eyes","A large monitor","Good sleep"]],
+      ["Subtitle Editor","Inaudible Media","Vienna, Austria","budek","[music playing] [door closes] [job opening]",["Listens carefully","Types quickly","Knows when to write [sighs]"]],
+      ["Bike Lane Photographer","Fiets Eerst","Utrecht, Netherlands","sepeda","The job is simple. Stand still in a place where nobody else does.",["Quick reflexes","A bell","Travel insurance"]]
+    ],
+    tawaran: ["Flexible hours, all of them","A friendly team in several time zones","Biscuits on arrival"]
+  }
+};
+</script>
+<script>
+/* Ikon garis sederhana, digambar sendiri. ik('nama') menghasilkan SVG. */
+const IKON = {
+  cari:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  rumah:'<path fill="currentColor" d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',
+  orang2:'<g fill="currentColor"><circle cx="9" cy="8" r="4"/><path d="M1.5 20c0-4 3.300-6.500 7.500-6.500s7.500 2.500 7.500 6.500z"/><circle cx="17.500" cy="9" r="3"/><path d="M18 20h4.500c0-3.500-2-5.500-5-5.700 1 1.500 1.500 3.500.5 5.700z"/></g>',
+  koper:'<path fill="currentColor" d="M8 6V4.500A1.500 1.500 0 0 1 9.500 3h5A1.500 1.500 0 0 1 16 4.500V6h5v6H3V6zm2 0h4V5h-4zM3 13.500h7v1.500h4v-1.500h7V20H3z"/>',
+  pesan:'<path fill="currentColor" d="M3 4h18v13H11l-5 4v-4H3z"/>',
+  lonceng:'<path fill="currentColor" d="M12 2a6.500 6.500 0 0 1 6.500 6.500V14l2 3h-17l2-3V8.500A6.500 6.500 0 0 1 12 2zm-2.500 16.500h5a2.500 2.500 0 0 1-5 0z"/>',
+  kotak9:'<g fill="currentColor"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></g>',
+  bawah:'<path d="m6 9 6 6 6-6"/>', kiri:'<path d="M20 12H5m6-7-7 7 7 7"/>', kanan:'<path d="M4 12h15m-6-7 7 7-7 7"/>',
+  tutup:'<path d="m6 6 12 12M18 6 6 18"/>', tambah:'<path d="M12 5v14M5 12h14"/>',
+  ulang:'<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3v4.500H15"/>',
+  titik3:'<g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.900"/><circle cx="12" cy="12" r="1.900"/><circle cx="12" cy="19" r="1.900"/></g>',
+  titikH:'<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.900"/><circle cx="12" cy="12" r="1.900"/><circle cx="19" cy="12" r="1.900"/></g>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', gembok:'<rect x="5.500" y="10.500" width="13" height="9.500" rx="1.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
+  pensil:'<path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19z"/>', kotakmasuk:'<path d="M4 5h16v14H4zM4 14h5l1.500 2.500h3L15 14h5"/>',
+  bintang:'<path d="m12 4 2.500 5.300 5.500.7-4 4 1 5.700-5-2.800-5 2.800 1-5.700-4-4 5.500-.7z"/>', jam:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.300l3.500 2"/>',
+  terkirim:'<path d="M4 4.500 21 12 4 19.500 7 12zM7 12h14"/>', berkas:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+  sampah:'<path d="M5 7h14M9.500 7V4.500h5V7M7 7l1 13h8l1-13"/>', arsip:'<path d="M4 5h16v4H4zM5.500 9v11h13V9M12 12v5m-2.500-2.500L12 17l2.500-2.500"/>',
+  balas:'<path d="M10 6 4 12l6 6M4 12h10a6 6 0 0 1 6 6"/>', klip:'<path d="m19 11-7.500 7.500a4.500 4.500 0 0 1-6.400-6.400L13 4.300a3 3 0 0 1 4.300 4.300L9.500 16.300a1.500 1.500 0 0 1-2.100-2.100l7-7"/>',
+  senyum:'<circle cx="12" cy="12" r="8.500"/><path d="M8.500 14.500a4.500 4.500 0 0 0 7 0"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/>',
+  kamera:'<path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13.300" r="3.300"/>', video:'<path d="M3.500 7h11v10h-11zM14.500 11l6-3.500v9l-6-3.500z"/>',
+  telepon:'<path d="M6 3.500h3.500L11 8 8.800 9.800a11 11 0 0 0 5.400 5.400L16 13l4.500 1.500V18a2.500 2.500 0 0 1-2.500 2.500A14.500 14.500 0 0 1 3.500 6 2.500 2.500 0 0 1 6 3.500z"/>',
+  mik:'<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
+  kirim:'<path fill="currentColor" stroke="none" d="M3.500 20.500 21.500 12 3.500 3.500V10l12 2-12 2z"/>',
+  ceklis2:'<path d="m2 12.500 4.500 4.500L16 7M10.500 16l1 1L21 7"/>', cek:'<path d="m5 12.500 4.500 4.500L19 7"/>',
+  sinyal:'<path fill="currentColor" stroke="none" d="M21 4v16H4z"/>', wifi:'<path fill="currentColor" stroke="none" d="M12 20 1.500 8a16 16 0 0 1 21 0z"/>', baterai:'<path fill="currentColor" stroke="none" d="M7 5h3V3h4v2h3v17H7z"/>',
+  alarm:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4.500l3 1.500M4 6l3-2.500M20 6l-3-2.500"/>', pasir:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>', stopw:'<circle cx="12" cy="14" r="7"/><path d="M12 14V9.500M9.500 3h5"/>',
+  hapus:'<path d="M8.500 5.500H21v13H8.500L3 12zM12 9.500l5 5m0-5-5 5"/>', panah:'<path d="M5 3l5.500 16 2.500-6.500L19.500 10z"/>', kotak:'<path d="M5 5h14v14H5z"/>', huruf:'<path d="M5 7V5h14v2M12 5v14M9.500 19h5"/>', bingkai:'<path d="M8 3v18M16 3v18M3 8h18M3 16h18"/>',
+  mini:'<path d="M6 12h12"/>', maks:'<path d="M6.5 6.5h11v11h-11z"/>', suara:'<path d="M4 9.5h3.500L12 6v12l-4.500-3.500H4zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>', atas:'<path d="m6 15 6-6 6 6"/>', bat:'<path d="M3 8h15v8H3zM21 11v2"/><path fill="currentColor" stroke="none" d="M5 10h9v4H5z"/>', wifi2:'<path d="M3 9.500a13 13 0 0 1 18 0M6 13a8.500 8.500 0 0 1 12 0M9 16.300a4.200 4.200 0 0 1 6 0"/><circle cx="12" cy="19" r=".8" fill="currentColor"/>',
+  simpan:'<path d="M6.500 4h11v16.500L12 16l-5.500 4.500z"/>', buka:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>', saring:'<path d="M4 7h16M7 12h10M10 17h4"/>'
+};
+const ik = (n, u = 1.5) => `<svg class="ik" style="width:${u}rem;height:${u}rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IKON[n] || ''}</svg>`;
+
+/* Logo plesetan Chain-in: "in" jadi liontin kalung anjing. Kerja itu dirantai. */
+const LOGO = `<svg class="logo-in" viewBox="0 0 157 68" role="img" aria-label="Chain-in"><path fill="none" stroke="#0a66c2" stroke-width="5" d="M20.5 40.5a10.5 10.5 0 1 0 0 15M29 60V33M29 51.5a6 6 0 0 1 12 0V60M60.5 43.5V60M69.5 43.5V60M78.5 60V43.5M78.5 51.5a6 6 0 0 1 12 0V60"/><circle cx="54" cy="51.8" r="6" fill="none" stroke="#0a66c2" stroke-width="5"/><circle cx="69.5" cy="38" r="3" fill="#0a66c2"/><path fill="#0a66c2" d="M97 49h9v5h-9z"/><g transform="translate(99)"><path fill="#0a66c2" fill-rule="evenodd" d="M4 11a26 9.5 0 0 1 52 0v7a26 9.5 0 0 1-52 0zM8 11.5a22 6 0 0 0 44 0a22 6 0 0 0-44 0z"/><path fill="#083b70" d="M8 11.5a22 6 0 0 1 44 0v2a22 6 0 0 0-44 0z"/><circle cx="9.5" cy="18.8" r="1.8" fill="#fff"/><circle cx="17" cy="21.8" r="1.8" fill="#fff"/><circle cx="43" cy="21.8" r="1.8" fill="#fff"/><circle cx="50.5" cy="18.8" r="1.8" fill="#fff"/><circle cx="30" cy="28.5" r="4" fill="none" stroke="#083b70" stroke-width="2.6"/><rect x="11" y="31" width="38" height="35" rx="5" fill="#0a66c2"/><circle cx="19.5" cy="38" r="3" fill="#fff"/><path fill="none" stroke="#fff" stroke-width="5" d="M19.5 43.5V60M28.5 60V43.5M28.5 51.5a6 6 0 0 1 12 0V60"/></g></svg>`;
+const LOGO_KECIL = `<svg viewBox="0 0 24 24" role="img" aria-label="Chain-in"><path fill="#0a66c2" fill-rule="evenodd" d="M.5 4.5a11.5 4.3 0 0 1 23 0v2.3a11.5 4.3 0 0 1-23 0zM4 3.5a8 1.7 0 0 0 16 0a8 1.7 0 0 0-16 0z"/><circle cx="3.3" cy="6.5" r="1.15" fill="#fff"/><circle cx="7.6" cy="7.8" r="1.15" fill="#fff"/><circle cx="16.4" cy="7.8" r="1.15" fill="#fff"/><circle cx="20.7" cy="6.5" r="1.15" fill="#fff"/><rect x="4" y="11.4" width="16" height="12.6" rx="2" fill="#0a66c2" stroke="#fff" stroke-width="1"/><path fill="#0a66c2" d="M10.7 10h2.6v2.5h-2.6z"/><circle cx="8" cy="14" r="1.25" fill="#fff"/><path fill="none" stroke="#fff" stroke-width="2.2" d="M8 16V22M11.8 22V16M11.8 18.8a2.3 2.3 0 0 1 4.6 0V21.7"/></svg>`;
+const FAV = {
+  loker: LOGO_KECIL,
+  email: '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#c5402f"/><path d="m3 7 9 7 9-7" fill="none" stroke="#fff" stroke-width="2"/></svg>',
+  dokumen: '<svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5z" fill="#3d7be0"/><path d="M8 11h9M8 14h9M8 17h6" stroke="#fff" stroke-width="1.600"/></svg>',
+  chat: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1-4.700 18.800L2 22l1.300-5A10 10 0 0 1 12 2z" fill="#22a45d"/><path d="M8 10h8M8 14h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+  desain: '<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="5" fill="#e0603f"/><rect x="11" y="11" width="10" height="10" rx="2" fill="#7a56d6"/></svg>',
+  mulai: '<svg viewBox="0 0 24 24" fill="#1573d1"><rect x="2.500" y="2.500" width="9" height="9" rx="1.500"/><rect x="12.500" y="2.500" width="9" height="9" rx="4"/><rect x="2.500" y="12.500" width="9" height="9" rx="4"/><rect x="12.500" y="12.500" width="9" height="9" rx="1.500"/></svg>',
+  folder: '<svg viewBox="0 0 24 24"><path d="M2 5h7l2 2.500h11V20H2z" fill="#e9a820"/><path d="M2 10h20v10H2z" fill="#ffd15c"/></svg>',
+  browser: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2f9e8f"/><path d="M12 12 3.500 17A10 10 0 0 0 12 22z" fill="#e07a3f"/><path d="M12 12v10a10 10 0 0 0 8.700-15z" fill="#f5bf2b"/><circle cx="12" cy="12" r="5.600" fill="#fff"/><circle cx="13.800" cy="13" r="2.700" fill="#1b1b1b"/></svg>',
+  musik: '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#8a4fd0"/><path d="M10 16.500V7l7-1.500V15" fill="none" stroke="#fff" stroke-width="1.800"/><circle cx="8.500" cy="16.500" r="2" fill="#fff"/><circle cx="15.500" cy="15" r="2" fill="#fff"/></svg>',
+  sia: '<svg viewBox="0 0 24 24"><path d="M12 3 1.500 8.500 12 14l10.500-5.500z" fill="#28465c"/><path d="M6 12v5c3 3 9 3 12 0v-5" fill="#28465c"/></svg>'
+};
+</script>
+<script>
+/* Logo perusahaan fiktif, digambar sendiri. Kotak 48 x 48. */
+const mt = (x, y, r = 4, dx = 1, dy = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + dx}" cy="${y + dy}" r="${r * 0.5}" fill="#1b1b1b"/>`;
+const sny = (x, y, l = 5, w = '#1b1b1b') => `<path d="M${x - l} ${y}q${l} ${l} ${l * 2} 0" fill="none" stroke="${w}" stroke-width="2" stroke-linecap="round"/>`;
+const sdh = (x, y, l = 5, w = '#1b1b1b') => `<path d="M${x - l} ${y}q${l} ${-l} ${l * 2} 0" fill="none" stroke="${w}" stroke-width="2" stroke-linecap="round"/>`;
+const hrf = (t, x, y, s, w = '#fff') => `<text x="${x}" y="${y}" font-family="Arial,sans-serif" font-weight="900" font-size="${s}" fill="${w}" text-anchor="middle">${t}</text>`;
+const grs = (d, w = '#fff', t = 3) => `<path d="${d}" fill="none" stroke="${w}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const LOGO_PT = {
+  kanvas: ['#f3b23c', `<path d="M24 8C12 8 6 16 6 25s8 15 15 15c5 0 2-6 7-7s14 1 14-9S35 8 24 8z" fill="#fff6e3"/><circle cx="14" cy="31" r="3" fill="#d8472b"/><circle cx="35" cy="26" r="3" fill="#3566c9"/>${mt(18, 20)}${mt(29, 19)}`],
+  layar: ['#2d6a5a', `${grs('M17 6l7 8 7-8')}<rect x="7" y="14" width="34" height="25" rx="5" fill="#f4e9d0"/>${mt(18, 24)}${mt(30, 24)}${sny(24, 31)}`],
+  obrol: ['#7a3e8e', `<path d="M6 8h30v20H20l-8 8v-8H6z" fill="#fff"/><path d="M42 20v20h-4v6l-7-6H20v-8h18V20z" fill="#d9b6e6"/>${mt(16, 17, 3.5)}${mt(27, 17, 3.5, -1)}<ellipse cx="21" cy="24" rx="4" ry="2.5" fill="#1b1b1b"/>`],
+  maju: ['#20639b', `<path d="M4 24l12-11v7h16v-7l12 11-12 11v-7H16v7z" fill="#fff"/>${mt(20, 24, 3.2, -1, 0)}${mt(28, 24, 3.2, 1, 0)}`],
+  rapat: ['#52606d', `<circle cx="24" cy="26" r="9" fill="#e9c46a"/>${[[24,10],[38,18],[38,34],[24,42],[10,34],[10,18]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff"/>`).join('')}${hrf('z', 24, 31, 13, '#52606d')}`],
+  lari: ['#7b4b2a', `<path d="M11 12h22v11a10 10 0 0 1-22 0z" fill="#fff"/>${grs('M33 14h4a4 4 0 0 1 0 8h-4')}${grs('M18 33l-7 5m0 0-4-2M27 33l5 4-1 6')}${mt(18, 19, 3)}${mt(27, 19, 3)}`],
+  cuan: ['#2a9d5c', `<circle cx="24" cy="24" r="16" fill="#f7cf46" stroke="#c99a14" stroke-width="2"/>${mt(18, 21)}${mt(30, 21)}${sdh(24, 33)}`],
+  jepret: ['#d1495b', `<path d="M6 15h9l3-5h12l3 5h9v24H6z" fill="#2b2d42"/><circle cx="24" cy="27" r="9" fill="#fff"/>${grs('M18 27q6 5 12 0', '#2b2d42')}<circle cx="37" cy="20" r="2" fill="#f7cf46"/>`],
+  final: ['#264653', `<path d="M5 12h14l4 5h20v23H5z" fill="#f4a261"/>${hrf('v9', 24, 35, 17, '#264653')}`],
+  gede: ['#e76f51', `${hrf('a', 10, 37, 13)}${hrf('A', 31, 40, 45)}${mt(27, 27, 2.5)}${mt(35, 27, 2.5)}`],
+  viral: ['#1d3557', `${grs('M6 8v32h36', '#8da3bd', 2)}${grs('M10 34h22l3 1 5 0', '#ff6b6b')}${mt(21, 20)}${mt(32, 20)}${sdh(26.5, 29, 4, '#fff')}`],
+  titik: ['#6a4c93', `<circle cx="18" cy="17" r="5" fill="#fff"/>${grs('M20 30q0 6-5 9', '#fff', 6)}${grs('M29 12q10 12 0 25', '#fff', 5)}`],
+  miring: ['#3d9a8b', `<g transform="rotate(24 24 24)"><rect x="17" y="3" width="14" height="42" rx="7" fill="#fff"/>${mt(21, 16, 3)}${mt(28, 16, 3)}<circle cx="24" cy="24" r="2" fill="#1b1b1b"/></g>`],
+  tunggu: ['#457b9d', `${grs('M10 28v-6a14 14 0 0 1 28 0v6')}<rect x="6" y="25" width="8" height="12" rx="3" fill="#fff"/><rect x="34" y="25" width="8" height="12" rx="3" fill="#fff"/>${mt(19, 25, 3)}${mt(29, 25, 3)}${grs('M20 35h8')}`],
+  ketik: ['#e07a9b', `<rect x="7" y="9" width="34" height="33" rx="6" fill="#b5496c"/><rect x="10" y="7" width="28" height="27" rx="5" fill="#fff"/>${mt(19, 17, 3.5)}${mt(29, 17, 3.5)}${sny(24, 25)}`],
+  telat: ['#c1121f', `<rect x="8" y="16" width="32" height="26" rx="3" fill="#fff"/><path d="M8 16h32v7H8z" fill="#1b1b1b"/><path d="M16 14c-3-6 3-7 2-11 5 2 5 5 6 6 0-3 2-4 2-6 5 4 6 8 4 11z" fill="#ffb703"/>${hrf('-1', 24, 38, 14, '#c1121f')}`],
+  hantu: ['#4a4e69', `<path d="M10 42V22a14 14 0 0 1 28 0v20l-5-4-4 4-5-4-5 4-4-4z" fill="#fff"/><circle cx="19" cy="22" r="3" fill="#1b1b1b"/><circle cx="29" cy="22" r="3" fill="#1b1b1b"/><ellipse cx="24" cy="30" rx="3" ry="4" fill="#1b1b1b"/>`],
+  sah: ['#b56576', `<circle cx="18" cy="27" r="11" fill="none" stroke="#ffd97d" stroke-width="4"/><circle cx="30" cy="27" r="11" fill="none" stroke="#fff" stroke-width="4"/><path d="M30 6l5 5-5 5-5-5z" fill="#bde0fe"/>`],
+  nanti: ['#168aad', `${grs('M5 26l8 8 15-18M20 32l2 2 15-18', '#fff', 4)}${hrf('z', 39, 38, 13)}${hrf('z', 44, 30, 9)}`],
+  lampu: ['#1f3f77', `<path d="M24 6a13 13 0 0 1 7 24v4H17v-4A13 13 0 0 1 24 6z" fill="#ffd166"/><path d="M18 36h12v3a6 6 0 0 1-12 0z" fill="#fff"/>${mt(19, 19, 3)}${mt(29, 19, 3)}`],
+  bulan: ['#a8322d', `<path d="M31 6a18 18 0 1 0 0 36 21 21 0 0 1 0-36z" fill="#fff1d0"/>${grs('M14 23q3 3 6 0', '#1b1b1b', 2)}${hrf('z', 35, 24, 12)}${hrf('z', 41, 16, 9)}`],
+  rumah: ['#b7791f', `<path d="M12 42V16h5v-5h4V6h6v5h4v5h5v26z" fill="#fff"/>${mt(19, 24, 3)}${mt(29, 24, 3)}<path d="M20 42v-9h8v9z" fill="#7c4a03"/>${grs('M4 44q5-4 10 0t10 0 10 0 10 0', '#8ecae6', 2.5)}`],
+  tangga: ['#5a189a', `${grs('M15 5v38M33 5v38M15 11h18M15 18h18')}${mt(20, 33, 3, 0, -1)}${mt(28, 33, 3, 0, -1)}`],
+  hitam: ['#e9dcc9', `<path d="M9 14h25v13a12 12 0 0 1-25 0z" fill="#1b1b1b"/>${grs('M34 17h3a5 5 0 0 1 0 10h-3', '#1b1b1b')}${mt(17, 23, 3)}${mt(26, 23, 3)}${grs('M17 9q-2-3 0-5M25 9q-2-3 0-5', '#8a7a66', 2)}`],
+  mikir: ['#0077b6', `<path d="M14 32a9 9 0 0 1-2-17 11 11 0 0 1 21-2 9 9 0 0 1 2 18z" fill="#fff"/><circle cx="14" cy="38" r="3" fill="#fff"/><circle cx="9" cy="43" r="2" fill="#fff"/>${hrf('?!', 24, 29, 16, '#0077b6')}`],
+  surel: ['#386641', `<rect x="5" y="12" width="38" height="26" rx="3" fill="#fff"/>${grs('M6 14l18 13 18-13', '#386641', 2.5)}${mt(17, 32, 3)}${mt(31, 32, 3, -1)}`],
+  kern: ['#212529', `${hrf('K', 10, 32, 22)}${hrf('RN', 34, 32, 18)}${grs('M18 40h5M18 37v6M23 37v6', '#ff6b6b', 1.5)}`],
+  awan: ['#8d99ae', `<path d="M13 30a8 8 0 0 1 0-16 11 11 0 0 1 20-1 8.5 8.5 0 0 1 2 17z" fill="#fff"/>${mt(19, 21, 3)}${mt(29, 21, 3)}${grs('M15 36l-2 6M24 36l-2 6M33 36l-2 6', '#cfe8ff', 2.5)}`],
+  goyang: ['#ff7b00', `${grs('M5 32q5-14 10 0t10 0 10 0 8-7', '#fff', 6)}${mt(13, 14)}${mt(24, 14)}`],
+  v7: ['#111827', `<rect x="5" y="9" width="38" height="30" fill="#f8fafc"/>${[8,16,24,32].map(x => `<rect x="${x}" y="11" width="5" height="4" fill="#111827"/><rect x="${x}" y="33" width="5" height="4" fill="#111827"/>`).join('')}${hrf('v7', 24, 30, 15, '#111827')}`],
+  piksel: ['#06a77d', `${[0,1,2].map(a => [0,1,2].map(b => a === 2 && b === 0 ? '' : `<rect x="${7 + a * 10}" y="${15 + b * 10}" width="8.5" height="8.5" fill="#fff"/>`).join('')).join('')}<rect x="35" y="5" width="8.5" height="8.5" fill="#fff" transform="rotate(20 39 9)"/>`],
+  pop: ['#ef476f', `<path d="M24 3l5 10 11-4-4 11 10 5-10 5 4 11-11-4-5 10-5-10-11 4 4-11-10-5 10-5L8 9l11 4z" fill="#ffd166"/>${mt(19, 23)}${mt(30, 23)}`],
+  budek: ['#3a3a3a', `${hrf('[', 9, 33, 30)}${hrf(']', 39, 33, 30)}${mt(19, 22, 3)}${mt(29, 22, 3)}${grs('M19 31h10')}`],
+  sepeda: ['#fb8500', `<circle cx="13" cy="31" r="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="35" cy="31" r="8" fill="none" stroke="#fff" stroke-width="3"/>${grs('M13 31l7-14h11l4 14M20 17l6 14h-13M31 17l-2-5h5M17 15h6', '#fff', 2.5)}`]
+};
+const logoPT = (n, k = '') => { const l = LOGO_PT[n] || ['#7b8794', '']; return `<svg class="lk-pt ${k}" viewBox="0 0 48 48" style="background:${l[0]}">${l[1]}</svg>`; };
+</script>
+<script>
+/* Mesin layar. Teks ada di teks.js, tampilan ada di css/gaya.css. */
+const $ = s => document.querySelector(s), app = $('#app'), T = TEKS;
+let bersih = [], S = {};
+const nanti = (f, d) => { const t = setTimeout(f, d * 1000); bersih.push(() => clearTimeout(t)); };
+const aman = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const K = '<i class="kursor"></i>';
+const av = (n, w, kelas = '') => `<div class="av ${kelas}" style="background:${w}">${aman(n[0])}</div>`;
+const RAKA = '#5a6b4f';
+
+/* Tombol apa pun mengeluarkan huruf berikutnya yang benar. */
+function Pengetik(baris, { minimal = 0, habis, ubah }) {
+  let i = 0, p = 0, penuh = false;
+  return {
+    get teks() { return (baris[i] || '').slice(0, p); },
+    get lengkap() { return p > 0 && p === (baris[i] || '').length; },
+    get siap() { return penuh && (minimal ? p === minimal : p === baris[i].length); },
+    huruf() { if (penuh || i >= baris.length) return; p++; if (p === baris[i].length) penuh = true; ubah(); },
+    hapus() {
+      if (!p || (penuh && minimal && p <= minimal)) return;
+      p--;
+      if (!p && penuh) { i++; penuh = false; ubah(); if (i >= baris.length && habis) habis(); } else ubah();
+    }
+  };
+}
+
+/* ================= LAPTOP ================= */
+const TAB = { loker:['Lowongan | Chain-in','chain-in.kerja/jobs'], email:['Kotak Masuk','mail.surel/inbox'], dokumen:[T.skripsi.file,'dokumen.lembar/d/edit'], chat:['Chat Web','web.obrolan'], desain:['Logo Senja','desain.kanvas/file/logo-senja'], sia:['Sistem Informasi Akademik','sia.kampus/skripsi'] };
+function lap(jam, aktif, lain, isi, judul) {
+  const tab = (n, on) => `<div class="tab ${on ? 'on' : ''}" data-tab="${n}">${FAV[n]}<span>${aman(on && judul || TAB[n][0])}</span>${ik('tutup', .8)}</div>`;
+  app.innerHTML = `<div class="lap"><div class="tabs">${tab(aktif, 1)}${lain.map(n => tab(n)).join('')}<div class="tbh">${ik('tambah', .95)}</div><div class="win"><span>${ik('mini', 1)}</span><span>${ik('maks', .9)}</span><span>${ik('tutup', 1)}</span></div></div>
+  <div class="url">${ik('kiri', 1.1)}${ik('kanan', 1.1)}${ik('ulang', 1.1)}<div>${ik('gembok', .9)}${TAB[aktif][1]}</div>${ik('bintang', 1.1)}${av(T.nama, RAKA, 'k')}${ik('titik3', 1.1)}</div>
+  <div class="isi">${isi}</div>
+  <div class="tugas"><div class="tg">${FAV.mulai}<span class="crw">${ik('cari', .95)}Cari</span>${FAV.folder}<i class="jln">${FAV.browser}</i>${FAV.chat}${FAV.musik}</div><div class="kn">${ik('atas', .9)}<b>IND</b>${ik('wifi2', 1.05)}${ik('suara', 1.05)}${ik('bat', 1.15)}<span>${jam}${T.tanggal ? '<br>' + aman(T.tanggal) : ''}</span>${ik('lonceng', 1)}</div></div></div>`;
+  const a = $('.url .av'); a.style.cssText += 'width:1.5rem;height:1.5rem;font-size:.75rem';
+}
+function toast(ikon, judul, teks, klik) {
+  const o = $('.toast'); if (o) o.remove();
+  $('.isi').insertAdjacentHTML('beforeend', `<div class="toast"><header>${FAV[ikon]}${ikon === 'chat' ? 'Chat Web' : 'Surel'}<span>${ik('titikH', 1)}${ik('tutup', .95)}</span></header><b>${aman(judul)}</b><p>${aman(teks)}</p></div>`);
+  $('.toast').onclick = klik; S.cue = klik;
+}
+
+/* ---- situs lowongan ---- */
+function loker(data, jam, kata, tempat, akhir) {
+  const lengkapi = (x, i) => ({ judul: x[0], kantor: x[1], kota: x[2], logo: x[3], waktu: `${i % 6 + 1} hari yang lalu`, pelamar: `${17 + i * 23 % 90} pelamar`, tipe: [i % 3 ? 'Di kantor' : 'Hibrida', i % 2 ? 'Penuh waktu' : 'Kontrak'], buka: [x[4]], bagian: [[data.en ? 'What we are looking for' : 'Kualifikasi', x[5]], [data.en ? 'What we offer' : 'Yang kami tawarkan', data.tawaran]], iklan: i % 4 === 1 });
+  const utama = data.utama, semua = [...utama, ...data.lain.map(lengkapi)];
+  let n = 0, tahap = 0, setuju = false; const sudah = new Set();
+  const gambar = (keAtas) => {
+    const d = semua[n], gk = $('#daftar') ? $('#daftar').scrollTop : 0, gn = keAtas || !$('.lk-kanan') ? 0 : $('.lk-kanan').scrollTop;
+    const kartu = semua.map((x, i) => `<button class="lk-kartu ${i === n ? 'on' : ''}" data-i="${i}">${logoPT(x.logo)}<div><b>${aman(x.judul)}</b>${aman(x.kantor)}<small>${aman(x.kota)}</small><small class="${sudah.has(i) ? 'hijau' : ''}">${sudah.has(i) ? 'Sudah dilamar' : x.iklan ? 'Dipromosikan' : 'Lamaran Mudah'}</small></div></button>`).join('');
+    const modal = tahap === 1 ? `<div class="lk-tirai"><div class="lk-modal"><header>Lamar ke ${aman(d.kantor)}${ik('tutup', 1.4)}</header><div class="lk-maju"><i></i>100%</div>
+      <section><h4>Tinjau lamaran Anda</h4><div class="lk-prof">${av(T.nama, RAKA)}<div><b>${aman(T.nama)}</b>${aman(T.gelar)}</div></div><div class="lk-cv"><i>PDF</i>${aman(T.cv)}</div>
+      ${d.tanya ? `<div class="lk-tanya">${aman(d.tanya)}<div><button id="ya" class="${setuju ? 'on' : ''}">Bersedia</button><button>Tidak</button></div></div>` : ''}</section>
+      <footer><span>Kembali</span><button class="lk-btn" id="kirim">Kirim lamaran</button></footer></div></div>`
+      : tahap === 2 ? `<div class="lk-tirai"><div class="lk-modal"><header>Lamaran terkirim${ik('tutup', 1.4)}</header><div class="lk-beres"><i>${ik('cek', 2)}</i><b>Lamaran Anda terkirim ke ${aman(d.kantor)}</b></div></div></div>` : '';
+    lap(jam, 'loker', ['email'], `<div class="lk"><div class="lk-nav">${LOGO}<div class="lk-cari">${ik('cari', 1.1)}Cari</div><nav>
+      ${[['rumah','Beranda'],['orang2','Jaringan'],['koper','Lowongan',1],['pesan','Pesan'],['lonceng','Notifikasi',0,4]].map(x => `<div class="${x[2] ? 'on' : ''}">${ik(x[0], 1.45)}${x[1]}${x[3] ? `<em>${x[3]}</em>` : ''}</div>`).join('')}
+      <div>${av(T.nama, RAKA)}Saya</div></nav></div>
+      <div class="lk-saring"><span class="on">Lowongan ${ik('bawah', .9)}</span><span>Tanggal posting ${ik('bawah', .9)}</span><span>Tingkat pengalaman ${ik('bawah', .9)}</span><span>Perusahaan ${ik('bawah', .9)}</span><span>Jarak jauh ${ik('bawah', .9)}</span><span>Lamaran Mudah</span></div>
+      <div class="lk-dua"><div class="lk-kiri"><header><b>${aman(kata)}</b>${aman(tempat)}</header><div id="daftar">${kartu}</div></div>
+      <div class="lk-kanan"><div class="pt">${logoPT(d.logo, 'k')}${aman(d.kantor)}<i>${ik('buka', 1.2)}${ik('titikH', 1.2)}</i></div><h1>${aman(d.judul)}</h1>
+      <div class="meta">${aman(d.kota)} · ${aman(d.waktu)} · <u>${aman(d.pelamar)}</u></div><div class="lk-pil">${d.gaji ? `<span class="gj">${aman(d.gaji)}</span>` : ''}${d.tipe.map(x => `<span>${ik('cek', .9)}${aman(x)}</span>`).join('')}</div>
+      ${d.alumni ? `<div class="lk-alm">${ik('orang2', 1.1)}${aman(d.alumni)}</div>` : ''}
+      ${sudah.has(n) ? `<div class="sudah">${ik('cek', 1.2)}Lamaran terkirim beberapa detik yang lalu</div>` : `<div class="lk-aksi"><button class="lk-btn" id="lamar">Lamaran Mudah</button><button class="lk-btn garis">Simpan</button></div>`}
+      <h2>Tentang lowongan ini</h2>${d.sorot ? `<p class="sorot">${aman(d.sorot)}</p>` : ''}${d.buka.map(x => `<p>${aman(x)}</p>`).join('')}${d.bagian.map(b => `<h3>${aman(b[0])}</h3><ul>${b[1].map(x => `<li>${aman(x)}</li>`).join('')}</ul>`).join('')}
+      ${d.tentang ? `<div class="lk-ttg"><h2>Tentang perusahaan</h2><div class="pt">${logoPT(d.logo)}<div>${aman(d.kantor)}<small>${data.en ? '1.204 pengikut' : '3.482 pengikut'}</small></div><button class="lk-btn garis">+ Ikuti</button></div><p>${aman(d.tentang)}</p></div>` : ''}</div></div>${modal}</div>`);
+    $('.lk-nav .av').style.cssText += 'width:1.45rem;height:1.45rem;font-size:.8rem';
+    $('#daftar').scrollTop = gk; $('.lk-kanan').scrollTop = gn;
+    app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { if (tahap) return; n = +b.dataset.i; gambar(1); });
+    if ($('#lamar')) $('#lamar').onclick = maju;
+    if ($('#kirim')) $('#kirim').onclick = maju;
+    if ($('#ya')) $('#ya').onclick = () => { setuju = true; gambar(); };
+  };
+  const maju = () => {
+    if (tahap === 0 && !sudah.has(n)) { tahap = 1; return gambar(); }
+    if (tahap !== 1) return;
+    tahap = 2; sudah.add(n); gambar();
+    nanti(() => { tahap = 0; setuju = false; const b = utama.findIndex((_, i) => !sudah.has(i)); if (b >= 0) { n = b; gambar(1); } else { gambar(); if (akhir) { akhir(); akhir = null; } } }, T.jeda.lokerBerikut);
+  };
+  app.innerHTML = ''; gambar(1); S.cue = maju;
+}
+
+/* ---- email ---- */
+const surat = (o, teks, jam) => `<div class="em-surat">${av(o.dari, o.warna)}<div><header><b>${aman(o.dari)}</b>&lt;${aman(o.alamat)}&gt;<i>${jam}</i></header><small>kepada saya ▾</small><p>${aman(teks)}</p></div></div>`;
+const suratRaka = (teks, jam) => surat({ dari: T.nama, alamat: 'raka@mail.surel', warna: RAKA }, teks, jam);
+function kotakEmail(jam, isi, baru, lain = ['loker', 'chat']) {
+  lap(jam, 'email', lain, `<div class="em"><div class="em-atas">${ik('menu', 1.4)}<div class="em-logo">${FAV.email}Surel</div><div class="em-cari">${ik('cari', 1.25)}Telusuri email</div>${av(T.nama, RAKA)}</div>
+  <div class="em-bwh"><div class="em-sisi"><span class="em-tulis">${ik('pensil', 1.25)}Tulis</span>${[['kotakmasuk','Kotak Masuk',1,baru],['bintang','Berbintang'],['jam','Ditunda'],['terkirim','Terkirim'],['berkas','Draf'],['bawah','Selengkapnya']].map(x => `<div class="${x[2] ? 'on' : ''}">${ik(x[0], 1.15)}${x[1]}${x[3] ? `<b>${x[3]}</b>` : ''}</div>`).join('')}</div>
+  <div class="em-kartu">${isi}</div></div></div>`);
+}
+const alatEmail = `<div class="em-alat">${['kiri','arsip','sampah','pesan','jam','titik3'].map(x => ik(x, 1.15)).join('')}<span>1 dari 218</span></div>`;
+const bukaEmail = (subjek, isi) => `${alatEmail}<div class="em-isi"><h1>${aman(subjek)}<span>Kotak Masuk ×</span></h1>${isi}</div>`;
+function balasEmail(jam, subjek, kepada, isi, baris, o = {}) {
+  let ketik;
+  const gambar = () => {
+    const ada = $('.toast');
+    if ($('.em-ket') && S.id === o.id) $('.em-ket').innerHTML = aman(ketik.teks) + K;
+    else { kotakEmail(jam, bukaEmail(subjek, `${isi}<div class="em-balas"><div class="em-ke">${ik('balas', 1)}${ik('bawah', .8)}${aman(kepada)}</div><div class="em-ket">${aman(ketik.teks)}${K}</div><div class="em-krm"><button class="em-btn" id="kirim">Kirim</button>${ik('huruf', 1.1)}${ik('klip', 1.1)}${ik('senyum', 1.1)}</div></div>`)); if (ada) $('.isi').append(ada); }
+    $('#kirim').onclick = () => { if (o.kirim && ketik.siap) o.kirim(); };
+  };
+  ketik = Pengetik(baris, { minimal: o.minimal, habis: o.habis, ubah: gambar });
+  S.id = o.id; app.innerHTML = ''; S.ketik = ketik; S.enter = () => $('#kirim') && $('#kirim').click(); gambar();
+}
+
+/* ---- dokumen ---- */
+function dokumen(jam, judul, hal, teks) {
+  lap(jam, 'dokumen', ['loker', 'email'], `<div class="dk"><div class="dk-atas">${FAV.dokumen}<div><b>${aman(judul)}</b><nav><span>File</span><span>Edit</span><span>Tampilan</span><span>Sisipkan</span><span>Format</span><span>Alat</span><span>Bantuan</span></nav></div><div class="r">${ik('jam', 1.3)}<span>${ik('gembok', 1)}Bagikan</span>${av(T.nama, RAKA)}</div></div>
+  <div class="dk-alat">${ik('cari', 1)}${ik('balas', 1)}<i></i>100% ▾<i></i>Teks normal ▾<i></i>Times New Roman ▾<i></i>− 12 +<i></i><b>B</b><em>I</em><u>U</u><i></i>${ik('menu', 1)}</div>
+  <div class="dk-area"><div class="dk-kertas" id="ker">${teks}</div></div>${hal ? `<div class="dk-hal"><span id="no">${hal}</span> dari ${T.skripsi.total}</div>` : ''}</div>`, judul);
+}
+const PARAGRAF = 'Penelitian ini menggunakan pendekatan kualitatif. Data dikumpulkan melalui wawancara dan pengamatan langsung. Hasil pengamatan dicatat, lalu dikelompokkan berdasarkan tema yang muncul. Setiap tema dibandingkan kembali dengan catatan awal supaya tidak ada temuan yang terlewat. ';
+
+/* ---- chat: dipakai di web dan HP ---- */
+const gelembung = m => `<div class="gb ${m[2] ? 'gw' : ''}">${m[3] ? `<div class="foto">${m[3]}</div>` : ''}${aman(m[0])}<small>${m[1]}${m[2] ? ik('ceklis2', .95) : ''}</small></div>`;
+const LOGOK = `<div class="logo-k">${aman(T.klien.logo)}</div>`;
+function chatWeb(jam, pesan, siapKirim, malam) {
+  const k = T.klien, akhir = pesan[pesan.length - 1];
+  lap(jam, 'chat', ['desain', 'loker'], `<div class="cw"><div class="cw-rel">${ik('pesan', 1.35)}${ik('jam', 1.35)}${ik('orang2', 1.35)}</div><div class="cw-dft"><h1>Chat</h1><div class="cr">${ik('cari', 1)}Cari atau mulai chat baru</div>
+  <div class="cw-org on baru">${av(k.nama, '#a0694b')}<div><p>${aman(k.nama)}<small>${akhir[1]}</small></p><span>${aman(akhir[0])}</span></div></div>
+  <div class="cw-org">${av('Ibu', T.ibu.warna)}<div><p>Ibu<small>${malam ? T.jam['4a'] : 'Kemarin'}</small></p><span>${malam ? aman(T.ibu.jawab) : 'Iya, Bu.'}</span></div></div>
+  <div class="cw-org">${av('Dimas', T.dimas.warna)}<div><p>Dimas<small>${malam ? T.dimas.pulang[1] : 'Kemarin'}</small></p><span>${malam ? aman(T.dimas.pulang[0]) : 'Sip, Rak.'}</span></div></div>
+  <div class="cw-org">${av('Bimbingan', '#4f7a78')}<div><p>Bimbingan Skripsi<small>Jumat</small></p><span>Jangan lupa bab 3 ya, semuanya.</span></div></div></div>
+  <div class="cw-obr"><header>${av(k.nama, '#a0694b')}${aman(k.nama)}<span>${ik('video', 1.3)}${ik('cari', 1.3)}${ik('titik3', 1.3)}</span></header><div class="pesan latar"><div class="hari">Hari ini</div>${pesan.map(gelembung).join('')}</div>
+  <div class="cw-tls">${ik('tambah', 1.4)}${siapKirim ? `<div class="file">${ik('berkas', 1.1)}${aman(k.file)}</div><button id="kirim">${ik('kirim', 1.5)}</button>` : `<div>Ketik pesan</div>${ik('mik', 1.4)}`}</div></div></div>`);
+}
+
+/* ================= DAFTAR LAYAR ================= */
+const L = {
+  L2: () => dokumen(T.jam[2], 'Dokumen tanpa judul', 0, K),
+  L3: () => loker(LOWONGAN.indonesia, T.jam[3], 'desainer', 'Indonesia · 128 hasil'),
+  L3K: () => {
+    const p = [...T.klien.lama, T.klien.pesan3]; let kirim = false;
+    const g = siap => { chatWeb(T.jam['3k'], p, siap); $('[data-tab=desain]').onclick = () => desain(); if ($('#kirim')) $('#kirim').onclick = S.cue; };
+    const desain = () => {
+      let besar = false;
+      lap(T.jam['3k'], 'desain', ['chat', 'loker'], `<div class="ds"><aside><b>Logo Senja</b>Halaman<h5>Lapisan</h5><div class="lp">${ik('bingkai', 1)}Logo utama</div><div class="lp on" style="padding-left:1.4rem">${ik('huruf', 1)}SENJA</div><div class="lp" style="padding-left:1.4rem">${ik('kotak', 1)}Garis</div></aside>
+      <div class="ds-kv"><div class="ds-art"><em>Logo utama</em><div class="ds-pilih">${LOGOK}<i></i><i></i><i></i><i></i></div></div></div>
+      <aside><b>Desain</b><h5>Posisi</h5><div class="nl"><span><i>X</i>148</span><span><i>Y</i>96</span></div><h5>Ukuran</h5><div class="nl"><span><i>W</i><em id="w" style="font-style:normal">264</em></span><span><i>H</i><em id="h" style="font-style:normal">72</em></span></div><h5>Warna</h5><div class="nl"><span>23262B</span><span>D07A2D</span></div></aside>
+      <div class="ds-alat"><span class="on">${ik('panah', 1.1)}</span><span>${ik('bingkai', 1.1)}</span><span>${ik('kotak', 1.1)}</span><span>${ik('pensil', 1.1)}</span><span>${ik('huruf', 1.1)}</span></div></div>`);
+      const gede = () => { if (besar) return balik(); besar = true; $('.ds-pilih').style.transform = 'scale(1.18)'; $('#w').textContent = '312'; $('#h').textContent = '85'; };
+      const balik = () => { S.cue = kirimkan; g(true); };
+      $('.ds-pilih').onclick = () => { if (!besar) gede(); }; $('[data-tab=chat]').onclick = () => { if (besar) balik(); }; S.cue = gede;
+    };
+    const kirimkan = () => { if (kirim) return; kirim = true; p.push([T.klien.file, T.jam['3k'], 1, LOGOK]); S.cue = null; g(false); };
+    S.cue = desain; g(false);
+  },
+  L4S: () => { lap(T.jam[4], 'sia', ['dokumen', 'email'], `<div class="sia"><div class="kop">Sistem Informasi Akademik</div><table><tr><td>Nama</td><td>${aman(T.nama)}</td></tr><tr><td>Mata kuliah</td><td>Skripsi</td></tr><tr><td>Bagian</td><td>${T.sia.bab}</td></tr><tr><td>Status</td><td><span class="rev">${T.sia.status}</span></td></tr></table></div>`); S.cue = () => buka('L4T'); $('.tab.on').lastElementChild.onclick = S.cue; },
+  L4T: () => {
+    let n = 40, tekan = 0, no = T.skripsi.mulai; const semua = PARAGRAF.repeat(3);
+    dokumen(T.jam[4], T.skripsi.file, no, '');
+    const g = () => { $('#ker').innerHTML = aman(semua.slice(0, n)) + K; $('#no').textContent = no; }; g();
+    S.ketik = { huruf() { n += 2; tekan++; if (tekan % 30 === 0 && no < T.skripsi.sampai) { no++; n = 2; } if (n > semua.length) n = 40; g(); }, hapus() { n = Math.max(0, n - 1); g(); } };
+    S.cue = () => buka('L4I');
+  },
+  L4I: () => {
+    const g = (muter, info) => {
+      kotakEmail(T.jam[4], `<div class="em-alat"><i class="em-kotak"></i><button id="r" class="${muter ? 'mutar' : ''}">${ik('ulang', 1.2)}</button>${ik('titik3', 1.15)}<span>1–${T.konfirmasi.length} dari ${T.konfirmasi.length}</span></div>
+      <div class="em-kat"><div class="on">${ik('kotakmasuk', 1.15)}Utama</div><div>${ik('orang2', 1.15)}Sosial</div><div>${ik('simpan', 1.15)}Promosi</div></div>
+      ${T.konfirmasi.map(x => `<div class="em-baris"><i class="em-kotak"></i>${ik('bintang', 1.1)}<b>Chain-in</b><span><u>Lamaran Anda terkirim ke ${aman(x[0])}</u> - Perusahaan akan menghubungi Anda</span>${x[1]}</div>`).join('')}
+      ${info ? '<div class="em-snack">Tidak ada email baru</div>' : ''}`, 0, ['loker', 'dokumen']);
+      $('#r').onclick = muat;
+    };
+    const muat = () => { g(1); nanti(() => g(0, 1), 1.2); }; g(0); S.cue = muat;
+  },
+  L5: () => loker({ ...LOWONGAN.eropa, en: true }, T.jam[5], 'designer', 'Eropa · 2.416 hasil', () => { S.cue = null; nanti(() => toast('email', T.london.dari, T.london.email1, () => buka('L5E')), T.jeda.emailLondon); }),
+  L5E: () => balasEmail(T.jam['5e'], T.london.subjek, T.london.dari, surat(T.london, T.london.email1, T.london.jam1), [T.balasan5], { id:'L5E', minimal: T.balasan5Akhir.length, kirim() {
+    S.ketik = S.enter = null;
+    kotakEmail('20.00', bukaEmail(T.london.subjek, surat(T.london, T.london.email1, T.london.jam1) + suratRaka(T.balasan5Akhir, '20.00')));
+    nanti(() => toast('email', T.london.dari, T.london.email2, () => buka('L6')), T.jeda.emailKedua);
+  } }),
+  L6: () => {
+    const klien = () => { toast('chat', T.klien.nama, T.klien.pesan6[0], () => buka('L6K')); };
+    const berlin = () => toast('email', T.berlin.dari, T.berlin.email, klien);
+    balasEmail(T.jam[6], T.london.subjek, T.london.dari, surat(T.london, T.london.email2, T.london.jam2), T.percobaan6, { id:'L6', habis: () => nanti(berlin, T.jeda.emailBerlin) });
+    S.cue = berlin;
+  },
+  L6B: () => { kotakEmail(T.jam['6b'], bukaEmail(T.berlin.subjek, surat(T.berlin, T.berlin.email, T.berlin.jam))); S.cue = () => toast('chat', T.klien.nama, T.klien.pesan6[0], () => buka('L6K')); },
+  L6K: () => chatWeb(T.jam['6k'], [T.klien.pesan3, [T.klien.file, T.jam['3k'], 1, LOGOK], T.klien.pesan6], false, true),
+  L7: () => {
+    balasEmail(T.jam[7], T.london.subjek, T.london.dari, surat(T.london, T.london.email2, T.london.jam2), [' '], { id:'L7' }); S.ketik = null;
+    document.body.insertAdjacentHTML('beforeend', '<div class="gelap"></div>'); const d = $('.gelap'); bersih.push(() => d.remove());
+    const mati = () => { d.style.opacity = 1; d.style.pointerEvents = 'auto'; };
+    const redup = () => { d.style.opacity = .6; S.cue = mati; nanti(mati, T.jeda.layarMati); };
+    S.cue = redup; nanti(redup, T.jeda.layarMeredup);
+  },
+  L9: () => balasEmail(T.jam[9], T.london.subjek, T.london.dari, surat(T.london, T.london.email2, T.london.jam2), [T.jawaban9], { id:'L9' })
+};
+
+/* ================= HP ================= */
+const stat = j => `<div class="stat">${j}<span>${ik('wifi', 1)}${ik('sinyal', 1)}${ik('baterai', 1)}</span></div>`;
+const PAPAN = `<div class="papan"><div class="saran"><span>ya</span><span>oke</span><span>nanti</span></div>
+<div class="br">${[...'qwertyuiop'].map(c => `<button data-k="h">${c}</button>`).join('')}</div><div class="br">${[...'asdfghjkl'].map(c => `<button data-k="h">${c}</button>`).join('')}</div>
+<div class="br"><button class="ab" data-k="h">⇧</button>${[...'zxcvbnm'].map(c => `<button data-k="h">${c}</button>`).join('')}<button class="ab" data-k="d">${ik('hapus', 1.4)}</button></div>
+<div class="br"><button class="ab" data-k="h">?123</button><button data-k="h">,</button><button class="sp" data-k="h">Indonesia</button><button data-k="h">.</button><button class="ab bl">${ik('kiri', 1.2)}</button></div></div>`;
+function chatHP(o, jam, pesan, tulis, { jangan, jamKirim, online } = {}) {
+  let terkirim = false; pesan = [...pesan];
+  app.innerHTML = `<div class="hp">${stat(jam)}<div class="wa-kpl">${ik('kiri', 1.4)}${av(o.nama, o.warna)}<b>${aman(o.nama)}${online ? '<small>online</small>' : ''}</b><span>${ik('video', 1.45)}${ik('telepon', 1.35)}${ik('titik3', 1.35)}</span></div>
+  <div class="pesan latar" id="psn"></div><div class="wa-tls latar"><div>${ik('senyum', 1.45)}<p id="tls"></p>${ik('klip', 1.4)}<span id="kmr">${ik('kamera', 1.4)}</span></div><button class="wa-krm" id="krm"></button></div>${PAPAN}</div>`;
+  const g = () => {
+    const t = terkirim ? '' : ketik.teks;
+    $('#psn').innerHTML = `<div class="hari">Hari ini</div>${pesan.map(gelembung).join('')}`;
+    $('#tls').className = t ? '' : 'ks'; $('#tls').innerHTML = t ? aman(t) + K : (terkirim ? 'Pesan' : K + 'Pesan');
+    $('#kmr').style.display = t ? 'none' : ''; $('#krm').innerHTML = ik(t ? 'kirim' : 'mik', 1.45);
+  };
+  const kirim = () => { if (terkirim || jangan || !ketik.lengkap) return; pesan.push([ketik.teks, jamKirim || jam, 1]); terkirim = true; S.ketik = null; g(); };
+  const ketik = Pengetik([tulis], { ubah: () => g() }); S.ketik = ketik; S.enter = kirim;
+  app.querySelectorAll('[data-k]').forEach(b => b.onpointerdown = e => { e.preventDefault(); if (S.ketik) S.ketik[b.dataset.k === 'd' ? 'hapus' : 'huruf'](); });
+  $('#krm').onclick = kirim; g();
+}
+function layarKunci(jam, judul, isi, lalu) {
+  app.innerHTML = `<div class="kunci">${stat(jam)}<div class="bs">${jam}</div></div>`;
+  const maju = () => { if ($('.nt')) return buka(lalu); $('.kunci').insertAdjacentHTML('beforeend', `<div class="nt">${FAV.chat}<div><b>${aman(judul)}</b> <small>· sekarang</small><br>${aman(isi)}</div></div>`); };
+  S.cue = maju; app.firstChild.onclick = maju;
+}
+const D = T.dimas;
+Object.assign(L, {
+  H3N: () => layarKunci(T.jam['3d'], D.nama, D.ajak[0], 'H3'),
+  H3: () => chatHP(D, T.jam['3d'], [D.ajak], D.tolak[0], { jamKirim: D.tolak[1], online: true }),
+  H4N: () => layarKunci(T.jam['4a'], T.ibu.nama, T.ibu.tanya[0], 'H4'),
+  H4: () => chatHP(T.ibu, T.jam['4a'], [T.ibu.tanya], T.ibu.jawab, { online: true }),
+  H5: () => { app.innerHTML = `<div class="hp">${stat(T.jam[5])}<div class="jd"><h1>Jam ${ik('titik3', 1.3)}</h1><div class="bs">${T.jam[5]}</div><div class="kt">Jakarta</div>${T.jamDunia.map(j => `<section><div><b>${j[0]}</b><small>${j[1]}</small></div><i>${j[2]}</i></section>`).join('')}</div><div class="jd-nav">${[['alarm','Alarm'],['jam','Jam',1],['pasir','Timer'],['stopw','Stopwatch']].map(x => `<div class="${x[2] ? 'on' : ''}"><span>${ik(x[0], 1.4)}</span>${x[1]}</div>`).join('')}</div></div>`; },
+  H7: () => chatHP(D, T.jam[7], [D.ajak, D.tolak, D.pulang], D.batal, { jangan: true }),
+  H9: () => chatHP(D, T.jam[9], [D.ajak, D.tolak, D.pulang], D.cerita),
+  HG: () => { const gelap = () => app.innerHTML = '<div class="hitam"></div>'; gelap(); const f = () => { app.innerHTML = '<div class="hp"></div>'; nanti(gelap, 5); }; S.cue = f; nanti(f, T.jeda.hpNyala); }
+});
+
+/* ================= MENU ================= */
+const MENU = [
+  ['Laptop', [['L2','Adegan 2','Dokumen kosong'],['L3','Adegan 3','Tiga lowongan'],['L3K','Adegan 3','Klien: chat, desain logo, kirim'],['L4S','Adegan 4','SIA, BAB 3 REVISI'],['L4T','Adegan 4','Ngetik skripsi, hal. 31 ke 33'],['L4I','Adegan 4','Inbox, muat ulang'],['L5','Adegan 5','Tiga lowongan, lalu email London'],['L5E','Adegan 5','Balas London, hapus tanda seru'],['L6','Adegan 6','Tiga jawaban dihapus'],['L6B','Adegan 6','Email Berlin'],['L6K','Adegan 6','Klien: balik ke logo awal'],['L7','Adegan 7','Layar meredup lalu mati'],['L9','Adegan 9','Kalimat terakhir']]],
+  ['HP', [['H3N','Adegan 3','Notif Dimas di layar kunci'],['H3','Adegan 3','Tolak Dimas'],['H4N','Adegan 4A','Notif Ibu di layar kunci'],['H4','Adegan 4A','Balas Ibu'],['H5','Adegan 5','Jam dunia'],['H7','Adegan 7','Ketik ke Dimas, lalu hapus'],['H9','Adegan 9','Kirim ke Dimas'],['HG','Adegan 9','HP telungkup, menyala sendiri']]]
+];
+function menu() {
+  app.innerHTML = `<div class="menu"><div><h1>Layar: Segelas Long Black</h1><p>Ketik tombol apa saja, teks yang benar keluar sendiri. <kbd>Backspace</kbd> menghapus. <kbd>Tab</kbd> memicu kejadian berikutnya. <kbd>Ctrl</kbd> + <kbd>0</kbd> mengulang dari awal. <kbd>Ctrl</kbd> + <kbd>M</kbd> kembali ke menu. Di HP, tahan pojok kiri atas untuk kembali ke menu.</p>
+  ${MENU.map(([j, b]) => `<h2>${j}</h2><div class="g">${b.map(x => `<button data-b="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>`).join('')}</div></div>`;
+  app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const e = document.documentElement; if (e.requestFullscreen) e.requestFullscreen().catch(() => {}); buka(b.dataset.b); });
+}
+let kini = '';
+function ukur() { document.documentElement.style.fontSize = kini[0] === 'L' ? 16 * T.ukuran * Math.min(innerWidth / 1440, innerHeight / 780) + 'px' : kini[0] === 'H' ? innerWidth / 390 * 16 + 'px' : ''; }
+function buka(id) {
+  bersih.forEach(f => f()); bersih = []; S = {}; kini = L[id] ? id : '';
+  history.replaceState(null, '', '#' + kini); ukur(); (L[id] || menu)();
+  if (kini[0] === 'H') { const s = document.createElement('div'); s.className = 'sudut'; let t; s.onpointerdown = () => t = setTimeout(() => buka(''), 900); s.onpointerup = s.onpointerleave = () => clearTimeout(t); document.body.append(s); bersih.push(() => s.remove()); }
+}
+addEventListener('resize', ukur);
+addEventListener('hashchange', () => buka(location.hash.slice(1)));
+addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key === '0') { e.preventDefault(); return buka(kini); }
+  if (e.ctrlKey && e.key.toLowerCase() === 'm') { e.preventDefault(); return buka(''); }
+  if (e.ctrlKey || e.metaKey || e.altKey || !kini) return;
+  if (e.key === 'Tab') { e.preventDefault(); if (S.cue) S.cue(); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (S.enter) S.enter(); }
+  else if (e.key === 'Backspace') { e.preventDefault(); if (S.ketik) S.ketik.hapus(); }
+  else if (e.key.length === 1) { e.preventDefault(); if (!e.repeat && S.ketik) S.ketik.huruf(); }
+});
+buka(location.hash.slice(1));
+</script>
+</body>
+</html>
