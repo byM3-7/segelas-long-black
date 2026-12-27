@@ -61,7 +61,7 @@ Semua kecuali rasio dan harapan soal hujan sudah masuk SCRIPT-D3.
 - Balasan "Ask me anything" (masih usulan) dan kalimat adegan 9 (masih yang lama) tinggal diganti di `js/teks.js`.
 - Situs lowongan sekarang bernama **Chain-in** (dulu Signin, lalu ChainIn). Logonya "in" jadi liontin kalung anjing, artinya pekerja dirantai perusahaan. SVG ada di `logo-chainin/`. Zip sudah diperbarui 27 Desember, salinan yang masih menulis Signin atau ChainIn sudah basi.
 - **Story teman wisuda (adegan 2)** ada di menu HP. Tap kanan/kiri, geser, tahan untuk jeda. Akun, tulisan, dan durasi diganti di bagian `story` di `js/teks.js`. Foto asli di `Story/`, hasil potong di `layar/story/`. Fotonya hasil pencarian Google, izin pakainya belum ada.
-- Semua file ada di repo privat [byM3-7/segelas-long-black](https://github.com/byM3-7/segelas-long-black). Tim belum diundang.
+- Semua file ada di repo publik [byM3-7/segelas-long-black](https://github.com/byM3-7/segelas-long-black). Dit memutuskan tetap publik, 27 Desember. Tim bisa buka tanpa diundang.
 - Matikan notifikasi asli dan auto-lock di dua perangkat.
 
 ## Risiko hari ini
